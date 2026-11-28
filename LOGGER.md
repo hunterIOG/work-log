@@ -2,6 +2,26 @@
 
 Daily summary of NomBot, GrantRadar and imnet work, written each night from Claude Code chats and git commits.
 
+## 2026-11-28 (Saturday)
+
+*Active in Claude Code: ~0h 02m (estimate) · 0 commits · 2 messages*
+
+**Summary:** Hours for the two unrecorded days (11/24 and 11/25) were settled at 8 h and 7 h, with 11/18 also going into the planner.
+
+**Done**
+- [Admin] **Hours gap audit** found no recorded hours for 11/24 or 11/25 in either the planner or `hours.json`.
+- [Admin] **Transcript check** showed 10.2 h active on 11/24 and 8.1 h on 11/25, so the real hours were set below those numbers.
+- [Admin] **Hours confirmed** as 8 h for 11/24 and 7 h for 11/25.
+- [Admin] **Nov 26 and 27** had no transcript activity, so nothing needs logging for them.
+
+**Decisions**
+- [Admin] **11/18 goes into the planner** as well, using the 8 h already in the work log.
+- [Admin] **Logged hours override transcript hours**, because background agents inflate the active-time count (Nov 19: 12.9 h in transcripts, 6 h logged).
+
+**Next**
+- [Admin] Add the 11/24, 11/25 and 11/18 rows to the planner.
+- [Admin] Decide whether to backfill the older planner gaps (09/24 to 09/28 and 10/13).
+
 ## 2026-11-24 (Tuesday)
 
 *Active in Claude Code: ~7h 15m (estimate) · 0 commits · 163 messages*
