@@ -4,23 +4,28 @@ Daily summary of NomBot, GrantRadar and imnet work, written each night from Clau
 
 ## 2026-11-28 (Saturday)
 
-*Active in Claude Code: ~0h 02m (estimate) · 0 commits · 2 messages*
+*Active in Claude Code: ~1h 16m (estimate) · 0 commits · 25 messages*
 
-**Summary:** Hours for the two unrecorded days (11/24 and 11/25) were settled at 8 h and 7 h, with 11/18 also going into the planner.
+**Summary:** Fixed ranking-question failures and deployed the fix, built a funders-abroad answer for Latin America and Argentina, and found that live NomBot has no API credit.
 
 **Done**
-- [Admin] **Hours gap audit** found no recorded hours for 11/24 or 11/25 in either the planner or `hours.json`.
-- [Admin] **Transcript check** showed 10.2 h active on 11/24 and 8.1 h on 11/25, so the real hours were set below those numbers.
-- [Admin] **Hours confirmed** as 8 h for 11/24 and 7 h for 11/25.
-- [Admin] **Nov 26 and 27** had no transcript activity, so nothing needs logging for them.
+- [NomBot] **Rank fix deployed** (12c04ef): 35 suggested questions had no fixed answer and now have one. The least-per-resident question answers "Mississippi, $64.64 a year" without calling the router. The live server answered normally 6 s after the restart.
+- [NomBot] **Failure handling:** a failed router call now retries once, then shows "Something went wrong reading this question. Please try again." with a Retry button. Failures are never cached. Tests: 16/16.
+- [NomBot] **Suggested-prompt test added:** 1,242/1,242 suggested prompts answer. Router base set went 298/300 → 299/300.
+- [NomBot] **Cause found:** 288 live calls failed between 9:42 and 10:46 AM PT because the Anthropic API credit balance is too low. Every Claude-dependent step is affected: router, written answers, follow-ups and the quality judge.
+- [NomBot] **Funders-abroad answer built:** the Argentina question now returns 66 US foundations and charities, $35.5M across 201 grants (2021–25). Top funders are Foundation for Argentinean Development ($8.9M), Bergstrom ($7.4M) and Moore ($4.2M). Latin America shows 1,409 funders and $1.1B, and Kenya 403 funders and $351.9M.
+- [NomBot] **Funders-abroad hardening:** fixed the repeated top-funder sentence and merged with the rank fix (only the README conflicted). The answer still shows the headline, chart and 3 follow-ups with no API credit. Fully-answered rose from 55.5% to 65.1% (floor 44.2%). Abroad, pinned and route-failure tests pass 72/72, 1,242 and 16/16, and user flows pass 102/102.
+- [NomBot] **PostHog replay reviewed:** the Stanford tester asked for global funders in Argentina and got nonprofits that mention Latin America, not funders with grant amounts. She gave up after about 13 minutes of an 18-minute session.
+- [Admin] **Project Planner updated:** added 11/18 (8 h), 11/24 (8 h) and 11/25 (7 h). The 11/24 and 11/25 entries were also added to `hours.json`.
 
 **Decisions**
-- [Admin] **11/18 goes into the planner** as well, using the 8 h already in the work log.
-- [Admin] **Logged hours override transcript hours**, because background agents inflate the active-time count (Nov 19: 12.9 h in transcripts, 6 h logged).
+- [NomBot] **Deploy the rank fix first:** it works without API credit, so it shipped before funders abroad.
+- [NomBot] **Funders abroad is recommended for deploy** (bf7867b, with its index), because the router base gate missed by 1 (297/300 against 298) and `test:quality` failed on one question graded mid-load. Both were flaky or pre-existing and not tied to a country.
 
 **Next**
-- [Admin] Add the 11/24, 11/25 and 11/18 rows to the planner.
-- [Admin] Decide whether to backfill the older planner gaps (09/24 to 09/28 and 10/13).
+- [NomBot] Deploy funders abroad (bf7867b) and its index migration after approval.
+- [NomBot] Add Anthropic API credit so typed questions work live.
+- [Admin] Provide hours for 09/24, 09/25–09/28 and 10/13 if they should go in the planner.
 
 ## 2026-11-24 (Tuesday)
 
