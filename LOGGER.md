@@ -2,6 +2,33 @@
 
 Daily summary of NomBot, GrantRadar and imnet work, written each night from Claude Code chats and git commits.
 
+## 2026-11-30 (Monday)
+
+*Hours logged: 8 (Hunter's figure)*
+
+**Summary:** Shipped funders abroad, a research-down notice, home cleanup, an About page and privacy-safe Popular research, moved the IRS e-file job to a scheduled AWS machine, and wrote the cost doc for Keith and Julia.
+
+**Done**
+- [NomBot] **Funders abroad deployed** with migration 135 (country text index, 14 MB, plus a 64 kB Schedule I country index).
+- [NomBot] **Research-down notice** (449aabf): credit and key errors show "Research mode is down right now. Please check back later." with a search link, behind a 5-minute breaker. Credit errors fell from about 690 an hour to under 15.
+- [NomBot] **Home and search cleanup:** AI line removed from home and search results (68b7da0, kept in research threads), Try asking added then removed at Hunter's request (57377b1).
+- [NomBot] **About page and Popular research** (aee02d0): Popular research this month shows only questions from 3+ askers in 30 days, with a personal-info filter and no test traffic. Migration 136 applied on RDS. It replaced a list that showed everyone the latest asked questions unfiltered.
+- [Data] **IRS job on AWS:** security group, IAM role, 200 GB volume, 6.7M files seeded from hunty with matching counts and checksum, and a daily 4:00 to 9:05 AM PT start and stop schedule in shadow mode.
+- [Admin] **Cost doc for Keith and Julia:** per-app monthly costs (~$800 to $1,010 now), phase estimates, why not open source, voice AI costs (ElevenLabs ~$99). Email draft updated, not sent.
+- [Admin] **Supabase IoG Pro cancelled** (empty project, $25 a month saved).
+- [NomBot] **Staff demo feedback synthesized** (Nov 25 session): onboarding, example prompts, About page, popular research, impact, connection to real nonprofits.
+
+**Decisions**
+- [Data] **Keep the IRS volume at 200 GB** for now (84% used).
+- [NomBot] **No Try asking on home:** keep the footer and About link.
+- [NomBot] **Build In the news** (sidebar filter, org pages) and a News search chip.
+
+**Next**
+- [NomBot] Finish In the news and the News chip, then deploy.
+- [NomBot] Apply the same privacy rules to the keyed /api/v1/research/questions.
+- [Admin] Keith adds Anthropic API credit. Update the cost doc and email for the Supabase cancel.
+- [Data] IRS shadow week, then cutover (step 9).
+
 ## 2026-11-28 (Saturday)
 
 *Active in Claude Code: ~1h 16m (estimate) · 0 commits · 25 messages*
@@ -26,6 +53,23 @@ Daily summary of NomBot, GrantRadar and imnet work, written each night from Clau
 - [NomBot] Deploy funders abroad (bf7867b) and its index migration after approval.
 - [NomBot] Add Anthropic API credit so typed questions work live.
 - [Admin] Provide hours for 09/24, 09/25–09/28 and 10/13 if they should go in the planner.
+
+## 2026-11-25 (Wednesday)
+
+*Hours logged: 7*
+
+**Summary:** Fixed routing and answer quality before the staff demo, built a "fully answers the question" metric, and shipped the Foundations results page.
+
+**Done**
+- [NomBot] **Router fixed:** funder questions back on the right path, givers only for people, and a named org right after "funders of" (c70f1c3).
+- [NomBot] **Repeated-answer hotfix** before the demo: each written reply shows once and a re-run replaces it (00600c7).
+- [NomBot] **Quality metric:** "fully answers the question" on 73 live sweep turns. Fixes A to E took it from 48.3% to 60.3%, wrong turns 6 to 2, follow-ups fully answered 13.9% to 61.1%.
+- [NomBot] **Follow-ups and reply checker:** follow-ups keep the thread, and the checker keeps whole sentences.
+- [NomBot] **Foundations results page** deployed: list, trends and filters like the nonprofits page, with a wait line while charts stream in.
+- [NomBot] **Staff demo** (IoG team, day before Thanksgiving) presented NomBot and collected feedback.
+
+**Next**
+- [NomBot] Act on the demo feedback: onboarding, example prompts, About page, popular research.
 
 ## 2026-11-24 (Tuesday)
 
