@@ -17,6 +17,11 @@ Daily summary of NomBot, GrantRadar and imnet work, written each night from Clau
 - [Admin] **Cost doc for Keith and Julia:** per-app monthly costs (~$800 to $1,010 now), phase estimates, why not open source, voice AI costs (ElevenLabs ~$99). Email draft updated, not sent.
 - [Admin] **Supabase IoG Pro cancelled** (empty project, $25 a month saved).
 - [NomBot] **Staff demo feedback synthesized** (Nov 25 session): onboarding, example prompts, About page, popular research, impact, connection to real nonprofits.
+- [NomBot] **In the news** (55c01a9 to 72288d2, migrations 137 and 138): on-demand Google News and Bing News lookups with a strict org-matching rule (100% precision on 158 hand-labeled pairs), an In the news block and filter on results, org page stories, a News chip with latest stories, org icons and a DonorBrief subscribe line. Panels now answer in 6 to 29 ms from a server cache.
+- [Data] **Daily news load fixed:** it had failed since Nov 21 (an f-string bug and null queries). Backfilled Nov 20 to 30: 0 to 1,231 stories in the last 7 days. The daily linker now shares NomBot's strict rule and 775 aliases, and a 400-day rematch left 685 links (from 717).
+- [NomBot] **Grants chip and Organizations chip** (341da67 to 2803903): latest grants announced in the news or filed with the IRS, funder to recipient with amounts, every name a link. Nonprofits and Foundations merged into one Organizations chip.
+- [Data] **Donor names from articles** (migration 139): live gifts with no donor fell from 164 to 52, by patterns and Claude Haiku on the subscription, spot-checked 10 of 10 right.
+- [Admin] **Invoice 11/30** (11/17 to 11/30, 62 h, $3,720) sent to Protocol Z. Tooling days are not billed.
 
 **Decisions**
 - [Data] **Keep the IRS volume at 200 GB** for now (84% used).
@@ -24,7 +29,7 @@ Daily summary of NomBot, GrantRadar and imnet work, written each night from Clau
 - [NomBot] **Build In the news** (sidebar filter, org pages) and a News search chip.
 
 **Next**
-- [NomBot] Finish In the news and the News chip, then deploy.
+- [NomBot] Grants page redesign (tabs, one filter row), then deploy.
 - [NomBot] Apply the same privacy rules to the keyed /api/v1/research/questions.
 - [Admin] Keith adds Anthropic API credit. Update the cost doc and email for the Supabase cancel.
 - [Data] IRS shadow week, then cutover (step 9).
