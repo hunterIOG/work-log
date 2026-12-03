@@ -2,6 +2,33 @@
 
 Daily summary of NomBot, GrantRadar and imnet work, written each night from Claude Code chats and git commits.
 
+## 2026-12-02 (Wednesday)
+
+*Active in Claude Code: ~1h 32m (estimate) · 0 commits · 25 messages*
+
+**Summary:** Fixed and deployed NomBot follow-ups, today's gifts and a new BETA notice, and refreshed the demo deck.
+
+**Done**
+- [NomBot] **Latest grants panel** now shows one-sided gifts, including the $100M Airbnb co-founder gift to San Francisco parks. Announced gifts listed went from 266 to 440 (▲174). It is deployed.
+- [NomBot] **News refresh** now runs every 3 hours on AWS (it was once a day at 6 AM PT), and a catch-up run started.
+- [NomBot] **"Known by name only" line** removed from search results. The AI summary still gets the count. Summary tests pass 90 of 90.
+- [NomBot] **"Who drove most of that?"** follow-up now lists the funders behind the 2020→2024 Inglewood rise: Hilton ($50K → $1.48M, 36%), JPMorgan Chase Foundation (27%) and Weingart (11%). All match the database.
+- [NomBot] **"Private foundations only" chip** now keeps Inglewood and changes only the funder type. Live result: Hilton and Chuck Lorre, with no Gates and no $9.7B nationwide figure.
+- [NomBot] **Fallback line:** when the answer writer fails, the page shows a data line with Retry instead of "couldn't be written."
+- [NomBot] **Demo flow** checked live: dental search, money over time, biggest funders, never-funded (6 of 18 Inglewood youth orgs) and the city comparison ($19.0M, $8.9M, $3.2M).
+- [NomBot] **BETA notice** added top-right, reading "BETA: undergoing major optimization right now. Please do expect bugs." On a phone it shows as a pill you tap to open. Deployed and live on `/`, `/browse` and `/research`.
+- [Admin] **Demo deck** slide numbers now match the current slide order, and the "SDP" typo on the Database slide is fixed to "SPD".
+- [Admin] **imnet** dev server started locally at localhost:3100 and stopped again later.
+
+**Decisions**
+- [NomBot] **Refresh every 3 hours** with one-sided gifts shown, because it keeps the panel at most 3 hours behind.
+- [NomBot] **BETA notice in the top-right tab**, because it moves nothing on the page.
+
+**Next**
+- [NomBot] **12 intent tests fail** and are unrelated to the grants change. Triage them after the demo.
+- [Admin] **Deck:** confirm Overview is meant to be last, and decide whether the pyramid should say "4 other AI apps."
+- [imnet] **Next.js security upgrade** is pending, because the dev server warns of a known vulnerability.
+
 ## 2026-11-30 (Monday)
 
 *Hours logged: 8 (Hunter's figure)*
