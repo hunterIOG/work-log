@@ -2,6 +2,34 @@
 
 Daily summary of NomBot, GrantRadar and imnet work, written each night from Claude Code chats and git commits.
 
+## 2026-12-03 (Thursday)
+
+*Active in Claude Code: ~3h 11m (estimate) · 0 commits · 76 messages*
+
+**Summary:** Built and shipped the NomBot conversation log, thumbs feedback and public share links, and built a swipe review page and trust-signal chips, after researching how to generalize the SQL agent.
+
+**Done**
+- [NomBot] **Conversation log** is live on RDS (`conversation_turns`). It saves user ID, question, answer, SQL, status, time and tokens, and rows can't be edited or deleted. It holds 692 backfilled turns, and the first live turn was verified.
+- [NomBot] **Thumbs feedback** is live (`answer_feedback`). 3 test votes were saved against the live turn. Behaviour signals are also built: rewording within 60 s, correction follow-ups, and copy/export/print.
+- [NomBot] **Public share links** are live (migration 144). A signed-out fetch returned 200 with no user ID, email or SQL, and the page is `noindex`.
+- [NomBot] **Swipe review page** at `/admin/review` is built (local only): swipe or keys for 👍/👎, a required "why" on 👎, undo, and CSV export. Tests pass 48 of 48.
+- [NomBot] **Golden question set** is 197 questions: 172 real, taken from production, plus 25 synthetic "never funded" ones. After the local run, 194 of 197 have an answer to grade, up from 100.
+- [NomBot] **Trust chips with Lucide icons** are built for every answer type (104 of 104 new tests pass). Local only, not deployed.
+- [NomBot] **Atlanta bug found and fixed:** the old rule counted only Fulton County. Chris 180 goes from $1.15M to $6.59M and is now #1. The fix applies to all multi-county cities.
+- [NomBot] **Research report** on SQL agent generalization is written. Curated context drives accuracy (about 21% without it, about 95% with it), and it recommends a 5-tier cascade.
+- [Admin] **Symposium staging review** second pass: 17 of 19 earlier items are fixed. 12 new items with annotated screenshots were added to the review doc.
+
+**Decisions**
+- **Metrics before SQL:** build text-to-metrics (T2) before the SQL agent fallback (T3), because most recent failures are recombinations that metrics cover.
+- **Public share links:** anyone with the link can open them, not just signed-in users.
+- **Lucide icons:** chosen over Noun Project and Flaticon because there's no credit line and no manual downloads.
+- **Keep forever:** the log and feedback are never deleted, and the review is done by Hunter alone.
+
+**Next**
+- **Test failures:** 2 `test:answer` tests fail because they still use the old city rule (Palo Alto, Compton). Update them, then deploy the trust chips and Atlanta fix.
+- **Golden set:** grade the 194 answers on the review page.
+- **Share button:** add it to the search page and finding answers.
+
 ## 2026-12-02 (Wednesday)
 
 *Active in Claude Code: ~1h 32m (estimate) · 0 commits · 25 messages*
