@@ -4,33 +4,34 @@ Daily summary of NomBot, GrantRadar and imnet work, written each night from Clau
 
 ## 2026-12-04 (Friday)
 
-*Hours worked: 8h · 24 commits · 118 messages*
+*Hours worked: 8h · 0 commits · 156 messages*
 
-**Summary:** NomBot got one font, a calmer answer layout, a collapsible Limitations list, an honest can't-answer card, Census city limits, and one shared search reader for all 6 pages.
+**Summary:** Fixed NomBot's trust-signal UI, census city rule, news matching and data gaps, then shipped the data-based reader live and measured a plan-call baseline.
 
 **Done**
-- [NomBot] **Trust signals** are calmer. The Atlanta answer went from 14 trust items to 2 lines, and the table shows 5 rows with a "Show all" link. The blue youth dot is removed.
-- [NomBot] **One font:** Outfit everywhere. A crawl found 276 non-Outfit texts before and 0 after, across 36 pages on desktop and phone. Page loads no longer download the serif font, which cut 44 font files. `npm run test:fonts` guards it.
-- [NomBot] **Limitations and Assumptions** is now one closed, bulleted list under every answer type. A contradiction on the Atlanta answer was fixed, and a new test check catches such clashes. Trust tests went from 128 to 155 passing.
-- [NomBot] **Honest "We can't answer this yet" card** replaces the answer when data is missing. Each case is logged to a new `/admin/unanswered` team queue. Data gaps get the card, while privacy and off-topic refusals keep their own line.
-- [NomBot] **Census city limits** now decide which ZIPs count for a city. Atlanta went from 72 to 61 ZIPs, so George West ($21.7M, Brookhaven) drops out and Chris 180 stays. A ZIP also stays unless most of its orgs give another city, and the misplaced-line check no longer times out at start.
-- [NomBot] **News links by county** catch local stories such as Quigley House in Clay Today. Right tags found rose from 81.8% to 85.1% in the app and from 86.8% to 90.1% in the daily linker, with 0 wrong tags on 170 hand-labeled pairs. The matching change is committed in generosity-data too.
-- [NomBot] **Grants search** forgives typos and filler words. "gratsn for central coast toys for Tots Campaign" finds the $25K gift, and the IRS tab finds Marine Toys for Tots. It was deployed live.
-- [NomBot] **Shared query reader:** "today's grants" shows a removable [Today] chip, and "today's news" opens News with 4 stories instead of the can't-answer card. All 6 pages now use the reader (Home, News, Grants, Orgs, People, Research). A page that can't use a word shows a chip saying so. It is committed locally and not yet deployed.
-- [NomBot] **News display** is cleaner: one deduped story list, and a named foundation's grant numbers come first. Stories read "headline, then Org · Outlet · Date".
-- [NomBot] **Two research reports** written: search query understanding across pages, and how chatbots turn questions into plans. Current chatbots use one model call that picks from a fixed capability list or says "none", then code runs it.
-- [NomBot] **answerSpec v2 audit** started over about 2,100 questions from the question banks.
+- [NomBot] **Trust signals** cut to one grey source line plus a collapsible "Limitations and Assumptions" bullet list. The Atlanta answer went from 14 trust items to 2 lines, and the table shows 5 rows instead of 10.
+- [NomBot] **Contradicting Limitations bullets** fixed. The Atlanta list is now one accurate bullet. A new guard check was added, and trust tests pass 155/155, up from 128.
+- [NomBot] **One font** (Outfit) now used across the app. Non-Outfit texts went from 276 to 0 across 36 pages on desktop and phone. 44 fewer font files download, and `npm run test:fonts` guards it.
+- [NomBot] **Census city limits** rule works locally. George West drops out of the Atlanta list and Chris 180 stays. Atlanta ZIPs went from 72 to 61, and New York from 114 to 256 (all five boroughs).
+- [NomBot] **News matching** by county or local outlet now tags Quigley House. Wrong tags stayed at 0 on 170 labeled pairs. Right-tag recall rose from 81.8% to 85.1% in the app and from 86.8% to 90.1% in the daily linker.
+- [NomBot] **Data gaps** loaded: overhead ratios for 1.8M org-years, volunteering and giving rates, 2023 IRS ZIP giving, and foundation donor lists (426,857 lines). Questions with no data fell from 132 to 86.
+- [NomBot] **Foundation pages** now have a "Who funds this foundation" section, tidied and live. It was verified on Marek Family Foundation: 19 donors, $38.1M in 2025.
+- [NomBot] **Deployed** `16c1b61` with the data-based reader. It reads 99.8% of unseen phrases correctly. RDS migrations 148, 149 and 150 and the data loads were applied and checked against local counts.
+- [NomBot] **answerSpec v2** designed with 11 families, including new `knowledge` and `public`. It can express 94% of 3,101 real questions, up from 88% today.
+- [NomBot] **Baseline** measured on 396 questions. Right kind is 59.3%, whole plan right is 51.3%, and confident wrong answers are 26.8%.
+- [NomBot] **Can't-answer notice** and a `/admin/unanswered` team queue were started. The blue "youth" dot was removed from evidence tables.
+- [Admin] **Hours** logged at 6 h for each of 11/28, 12/01, 12/02 and 12/03, and 8 h for 12/04. The voice settings were removed from Claude Code.
 
 **Decisions**
-- [NomBot] **Census over the 20% rule** for city limits, because it is right for every US city. The "majority" rule had turned the suburb filter off almost everywhere.
-- [NomBot] **Outfit in answer paragraphs too.** Serif looked like a second font. Slide and Word exports keep Helvetica Neue and Calibri because they open on other people's computers.
-- [NomBot] **Data decides what a word means** (cause, org or place), not hand-written word lists, so the search generalizes to phrases nobody listed.
-- [NomBot] **One shared reader before deploying**, not a partial fix on News and Grants only.
+- **Census city limits** chosen over the 20% quick fix, because it fixes every city and not just Atlanta.
+- **Export fonts** kept as Helvetica Neue and Calibri, because PPTX and Word files open on computers without Outfit.
+- **Foundation donor names** shown on foundation pages but kept out of the API and answers.
+- **Full overnight run** approved for steps 1–4 of the generalization plan, with a 70% cap on the team weekly limit.
 
 **Next**
-- [NomBot] Choose "five boroughs" or "Manhattan only" for what New York means.
-- [NomBot] Test the shared reader on localhost, then deploy it. Also push generosity-data before about Dec 6 so the daily linker picks up the Quigley story.
-- [NomBot] Draft answerSpec v2 with descriptions and examples for each capability.
+- **Plan call** (step 3) is still scoring against the baseline, with the data check (step 4) after it.
+- **New York** meaning (five boroughs vs Manhattan only) is still open.
+- **58 missing donor lines** on RDS need amended returns parsed, and the refresh script needs a fix.
 
 ## 2026-12-03 (Thursday)
 
