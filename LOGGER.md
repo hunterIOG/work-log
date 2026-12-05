@@ -4,31 +4,32 @@ Daily summary of NomBot, GrantRadar and imnet work, written each night from Clau
 
 ## 2026-12-03 (Thursday)
 
-*Active in Claude Code: ~3h 11m (estimate) · 0 commits · 76 messages*
+*Hours worked: 6h · 8 commits · 76 messages*
 
-**Summary:** Built and shipped the NomBot conversation log, thumbs feedback and public share links, and built a swipe review page and trust-signal chips, after researching how to generalize the SQL agent.
+**Summary:** Built and shipped NomBot's conversation log, answer feedback and public share links, built the swipe review page for the golden question set, and added trust chips to every answer type.
 
 **Done**
-- [NomBot] **Conversation log** is live on RDS (`conversation_turns`). It saves user ID, question, answer, SQL, status, time and tokens, and rows can't be edited or deleted. It holds 692 backfilled turns, and the first live turn was verified.
-- [NomBot] **Thumbs feedback** is live (`answer_feedback`). 3 test votes were saved against the live turn. Behaviour signals are also built: rewording within 60 s, correction follow-ups, and copy/export/print.
-- [NomBot] **Public share links** are live (migration 144). A signed-out fetch returned 200 with no user ID, email or SQL, and the page is `noindex`.
-- [NomBot] **Swipe review page** at `/admin/review` is built (local only): swipe or keys for 👍/👎, a required "why" on 👎, undo, and CSV export. Tests pass 48 of 48.
-- [NomBot] **Golden question set** is 197 questions: 172 real, taken from production, plus 25 synthetic "never funded" ones. After the local run, 194 of 197 have an answer to grade, up from 100.
-- [NomBot] **Trust chips with Lucide icons** are built for every answer type (104 of 104 new tests pass). Local only, not deployed.
-- [NomBot] **Atlanta bug found and fixed:** the old rule counted only Fulton County. Chris 180 goes from $1.15M to $6.59M and is now #1. The fix applies to all multi-county cities.
-- [NomBot] **Research report** on SQL agent generalization is written. Curated context drives accuracy (about 21% without it, about 95% with it), and it recommends a 5-tier cascade.
-- [Admin] **Symposium staging review** second pass: 17 of 19 earlier items are fixed. 12 new items with annotated screenshots were added to the review doc.
+- [NomBot] **Conversation log** is live on RDS: one append-only row per answered turn with real user ID, question, route, SQL, answer, status, time and tokens, kept forever. 692 old turns were backfilled with no user IDs.
+- [NomBot] **Answer feedback** is live: thumbs up and down on each answer with a "what was wrong?" box, plus reworded, correction, copy, export and print signals. A live check saved the test turn and 3 thumbs rows.
+- [NomBot] **Share links** are live: a public, read-only snapshot of the thread up to that answer. A signed-out fetch returned 200, showed no user IDs, emails or SQL, and the page is `noindex`.
+- [NomBot] **RDS migrations 141–144** were applied and the old empty `feedback` table was dropped (0 rows on RDS and local).
+- [NomBot] **Swipe review page** at `/admin/review` shows one golden question and NomBot's newest answer at a time. Thumbs up or swipe right saves, thumbs down asks why. 48 of 48 tests and 26 of 26 browser checks pass. It is local only.
+- [NomBot] **Golden question set** grew to 197: 172 real questions pulled from RDS plus 25 synthetic "never funded" questions. A local run raised answered questions from 100 to 194 of 197, at 12 s on average and $0.
+- [NomBot] **Trust signals** now show on every answer type: icon chips for source, scope and gaps, plus evidence tables linked to filings. 104 of 104 new trust tests pass.
+- [NomBot] **City counts** now include every county a city spans, less ZIPs that are mostly another city. Atlanta's #1 recipient changed from Hillside ($2.58M) to Chris 180 ($6.59M), and recipients went from 23 to 19.
+- [NomBot] **Research report** on SQL agent generalization recommends a 5-tier cascade. Curated context drove Anthropic's data agent from at most 21% to about 95% accuracy, and "100x at the same cost" holds only as an average.
+- [NomBot] **Open test failures:** 2 `test:answer` cases (Palo Alto veterans and city compare) fail because their SQL still uses the old city rule.
 
 **Decisions**
-- **Metrics before SQL:** build text-to-metrics (T2) before the SQL agent fallback (T3), because most recent failures are recombinations that metrics cover.
-- **Public share links:** anyone with the link can open them, not just signed-in users.
-- **Lucide icons:** chosen over Noun Project and Flaticon because there's no credit line and no manual downloads.
-- **Keep forever:** the log and feedback are never deleted, and the review is done by Hunter alone.
+- [NomBot] **Build text-to-metrics before the SQL agent:** most of this week's failures are recombinations that metrics handle safely. The golden set comes first so each step can be measured.
+- [NomBot] **Share links are public:** anyone with the link can open an answer, chosen to make sending answers to funders easy.
+- [NomBot] **Lucide icons** were chosen for the trust chips because they need no credit line or account.
+- [NomBot] **One reviewer:** Hunter alone grades the golden answers, so the review page has no other-reviewer view.
 
 **Next**
-- **Test failures:** 2 `test:answer` tests fail because they still use the old city rule (Palo Alto, Compton). Update them, then deploy the trust chips and Atlanta fix.
-- **Golden set:** grade the 194 answers on the review page.
-- **Share button:** add it to the search page and finding answers.
+- [NomBot] **Deploy** the trust chips and city fix, which are 3 local commits not yet pushed.
+- [NomBot] **Fix the 2 failing tests** after confirming the city rule.
+- [NomBot] **Grade the golden set** on the review page, about 7–10 hours of reviewing.
 
 ## 2026-12-02 (Wednesday)
 
