@@ -32,30 +32,32 @@ Daily summary of NomBot, GrantRadar and imnet work, written each night from Clau
 
 ## 2026-12-02 (Wednesday)
 
-*Active in Claude Code: ~1h 32m (estimate) · 0 commits · 25 messages*
+*Hours worked: 6h · 5 commits · 25 messages*
 
-**Summary:** Fixed and deployed NomBot follow-ups, today's gifts and a new BETA notice, and refreshed the demo deck.
+**Summary:** Fixed two NomBot follow-up bugs, made today's gifts show on the Latest grants panel, and shipped a BETA notice, all live.
 
 **Done**
-- [NomBot] **Latest grants panel** now shows one-sided gifts, including the $100M Airbnb co-founder gift to San Francisco parks. Announced gifts listed went from 266 to 440 (▲174). It is deployed.
-- [NomBot] **News refresh** now runs every 3 hours on AWS (it was once a day at 6 AM PT), and a catch-up run started.
-- [NomBot] **"Known by name only" line** removed from search results. The AI summary still gets the count. Summary tests pass 90 of 90.
-- [NomBot] **"Who drove most of that?"** follow-up now lists the funders behind the 2020→2024 Inglewood rise: Hilton ($50K → $1.48M, 36%), JPMorgan Chase Foundation (27%) and Weingart (11%). All match the database.
-- [NomBot] **"Private foundations only" chip** now keeps Inglewood and changes only the funder type. Live result: Hilton and Chuck Lorre, with no Gates and no $9.7B nationwide figure.
-- [NomBot] **Fallback line:** when the answer writer fails, the page shows a data line with Retry instead of "couldn't be written."
-- [NomBot] **Demo flow** checked live: dental search, money over time, biggest funders, never-funded (6 of 18 Inglewood youth orgs) and the city comparison ($19.0M, $8.9M, $3.2M).
-- [NomBot] **BETA notice** added top-right, reading "BETA: undergoing major optimization right now. Please do expect bugs." On a phone it shows as a pill you tap to open. Deployed and live on `/`, `/browse` and `/research`.
-- [Admin] **Demo deck** slide numbers now match the current slide order, and the "SDP" typo on the Database slide is fixed to "SPD".
-- [Admin] **imnet** dev server started locally at localhost:3100 and stopped again later.
+- [NomBot] **"Who drove most of that?"** now lists the funders behind the 2020→2024 rise in Inglewood giving. Hilton is +$1.4M (36% of the +$3.9M), then JPMorgan Chase (27%) and Weingart (11%). The figures match the database. Live in 4 s (`039faf3`).
+- [NomBot] **"Private foundations only" chip** now keeps Inglewood and changes only the funder type. Live, it returns Hilton and Chuck Lorre with no Gates and no $9.7B nationwide figure (12 s).
+- [NomBot] **Failed-writer fallback**: when the answer writer fails, the page shows a data line with Retry instead of "couldn't be written".
+- [NomBot] **Announced grants with one side unnamed** now show in the Latest grants panel, with the missing side read from the headline. The $100M Airbnb co-founder gift to San Francisco parks is live. Listed announced gifts went from 266 to 440 (▲174) in the local copy (`dc784df`).
+- [NomBot] **Headline rule**: "Camp Haiastan receives $1.5 million gift from Manguikian family" now reads "Manguikian family → Camp Haiastan".
+- [NomBot] **"Known by name only" warning line** removed from search results (`9cc12c9`). The AI summary still gets the count, and 90 of 90 summary tests pass.
+- [NomBot] **BETA notice** added at the top right of every page. The final wording is "BETA: undergoing major optimization right now. Please do expect bugs." On phones only a BETA pill shows, and tapping it opens the sentence. Deployed (`7ac8d32`, `e0d4738`), with the text confirmed live on `/`, `/browse` and `/research`.
+- [NomBot] **News refresh** now runs every 3 hours on AWS, at 12, 3 and 9 AM and 12, 3, 6 and 9 PM PT, alongside the 6 AM daily run. The first catch-up run was still loading when the day ended.
+- [NomBot] **Live demo flow** checked end to end: dental search, money over time, biggest funders, never-funded (6 of 18 Inglewood youth orgs), and the city comparison (Inglewood $19.0M, Hawthorne $8.9M, Compton $3.2M).
+- [Admin] **Staging-site review doc** rewritten with Kate's comments applied (time format, capitalization, a "None" item for empty review sections) and renumbered 1–19.
+- [Admin] **Presentation deck** renumbered to match the new slide order, and the "SDP" typo on the Database slide fixed to "SPD".
+- [imnet] **Local dev server** started at localhost:3100 for a check, then stopped.
 
 **Decisions**
-- [NomBot] **Refresh every 3 hours** with one-sided gifts shown, because it keeps the panel at most 3 hours behind.
-- [NomBot] **BETA notice in the top-right tab**, because it moves nothing on the page.
+- [NomBot] **Show one-sided gifts and refresh news every 3 hours**, because the panel was a day stale. Gifts with no named donor or recipient were hidden, and the news refresh ran only once a day.
+- [NomBot] **Trust framing for Laura**: every number comes from IRS filings, and the AI only writes the sentences around them. The limits are data that runs 1–2 years behind and pass-through money.
 
 **Next**
-- [NomBot] **12 intent tests fail** and are unrelated to the grants change. Triage them after the demo.
-- [Admin] **Deck:** confirm Overview is meant to be last, and decide whether the pyramid should say "4 other AI apps."
-- [imnet] **Next.js security upgrade** is pending, because the dev server warns of a known vulnerability.
+- [NomBot] **12 intent tests** still fail (the news-gift tests among them) and need triage after the demo.
+- [NomBot] **Next.js security upgrade** for imnet is still open. A warning appeared on dev-server start.
+- [Admin] **Deck**: confirm the Overview slide is meant to be last, and decide whether the pyramid should say "4 other AI apps".
 
 ## 2026-12-01 (Tuesday)
 
