@@ -57,6 +57,56 @@ Daily summary of NomBot, GrantRadar and imnet work, written each night from Clau
 - [Admin] **Deck:** confirm Overview is meant to be last, and decide whether the pyramid should say "4 other AI apps."
 - [imnet] **Next.js security upgrade** is pending, because the dev server warns of a known vulnerability.
 
+## 2026-12-01 (Tuesday)
+
+*Hours worked: 6h · 29 commits · 122 messages*
+
+**Summary:** Foundations got the Nonprofits layout, 16 of 17 stress-test bugs were fixed, and the Inglewood demo for Laura was hardened with a new never-funded answer, a city comparison fix and a gift-news reader fix.
+
+**Done**
+- [NomBot] **Foundations view** rebuilt to match Nonprofits: short count heading, dropdown chips, logo rows, and Overview, Trends and Breakdown tabs. Filters now change in place with no reload or skeleton, and the open tab is kept in the URL. A repeat filter pick dropped from 30–450 ms to 17–46 ms.
+- [NomBot] **Foundations AI line and tags:** the ✧ summary rewrites for the active filters, and blue filter tags clear in place. The stray "to in Ohio" copy is fixed and the type bars now filter the list.
+- [NomBot] **Stress test** found 17 bugs (4 high, 7 medium, 6 low), and 16 are fixed and deployed:
+  - Gibberish now gets the clarify prompt.
+  - Foundation org pages show 990-PF finances; Lilly's header now shows $5.1B income and $105.9B assets.
+  - Numbers hold still on the first filter click.
+  - The phone State menu stays on screen.
+  - Grants and News filter in place, and tab state is kept in the URL.
+  - "Ohio food banks" grants went from 0 to 49.
+  - 14 junk announced-grant rows were dropped.
+- [NomBot] **Nonprofits switch** now leaves private foundations out, with a clearable "Nonprofits only ×" chip. "Scholarships in New York" drops 230 private foundations, and each × removes only its own tag.
+- [NomBot] **Grantee packet** built: a per-org due-diligence page in the SOP's 9-section order, with 2-page PDF export, copy as text and a partner API. It passed on 5 test orgs, and contact labels were added later.
+- [generosity-data] **Org contacts and gift news:**
+  - Org phone and email table `org_contacts` (migration 140), with phones from e-file headers and emails from 990-PF and org websites.
+  - The gift reader now handles "X gives Y $N" and the verbs sends and awards. Self-tests went from 22 to 46 and gifts found from 471 to 491.
+  - Named universities, colleges, hospitals and museums stay recipients, which recovered 5 more gifts (496 total).
+- [NomBot] **Inglewood youth answers:**
+  - Girls-focused orgs now rank first, and Beyond the Rim moved from row 9 to row 4.
+  - Misspelled-city rows nationwide went from 1,673 to 0.
+  - The youth and girls total went from $129.8M to $13.1M (51 best-fit orgs).
+  - The 3 test questions are the first home-page prompts.
+  - Evals held: place 176/176, summary 90/90, flows 16/16, recall 244/342 (same as the pre-fix baseline).
+- [NomBot] **Demo checks for Laura:**
+  - 4 candidate questions were verified against the database.
+  - A Barnes Foundation grant (a Philadelphia museum) was wrongly counted for Inglewood, so it is now excluded with a new `orgs_norm_name_idx` index (83 MB, built in 19 s). Money over time should read +137% instead of +41%.
+  - Chart labels are cleaned and the median-per-org and "Least funded" badges are removed.
+  - Every phrasing of the Inglewood, Compton and Hawthorne comparison returns $19.0M, $8.9M and $3.2M, matching the database.
+- [NomBot] **Never-funded answer** added: 6 of 18 active Inglewood youth orgs have no foundation grant on record in 2019–2025 filings. Every listed org was hand-checked at 0 grants by EIN and by name. The Compton version finds 3 of 12.
+- [NomBot] **Deploys:** the Foundations work, 16 stress-test fixes and the Inglewood changes went live. The last push, never-funded plus city comparison (`9b43c83`, `c7012f5`), is not live because the AWS session expired.
+- [Admin] **Claude Console key:** a teammate's API key had expired on Nov 27, so a never-expiring replacement was created. NomBot's own key never expires, and its Claude calls were confirmed working again (0 credit errors since 9:09 AM PT).
+- [Admin] **Database slide:** added a deck slide titled "80 GB, 219 million records, built in 8 weeks", with a timeline of size at each step (~1 → ~6 → ~20 → 38 → 74 → 80 GB). It was simplified after two rounds of feedback. The Oct 6, Oct 13 and Oct 17 sizes are estimates, and sizes were only measured from Oct 30.
+
+**Decisions**
+- **Foundation filter clearing** moved to the blue tags only, as on Nonprofits, because one place to clear is simpler.
+- **Youth rank preference** applies only at a match score of 70 or more, so a weak match can't leapfrog strong ones.
+- **Inactive-org rule** was left alone until after the demo, because widening it to 3 years changes many lists the night before.
+- **Email source** is the org's own site only, with the source page shown and nothing guessed.
+
+**Next**
+- **Live deploy** of `9b43c83` and `c7012f5` is blocked until the AWS sign-in is renewed. After that, warm up the never-funded and comparison questions, since the first run takes 26 s.
+- **Open bugs and gaps:** the girls version of never-funded has nothing to list, 3 flow tests and 3 route tests still fail, and Marietta College's yearly total is still counted as a gift.
+- **Generalization:** consider a SQL-agent fallback for questions outside NomBot's roughly 20 hand-built query templates.
+
 ## 2026-11-30 (Monday)
 
 *Hours logged: 8 (Hunter's figure)*
