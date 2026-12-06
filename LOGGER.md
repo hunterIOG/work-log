@@ -2,6 +2,34 @@
 
 Daily summary of NomBot, GrantRadar and imnet work, written each night from Claude Code chats and git commits.
 
+## 2026-12-05 (Saturday)
+
+*Active in Claude Code: ~7h 36m (estimate) · 0 commits · 129 messages*
+
+**Summary:** NomBot got four live fixes (place filters, grounded suggestions, follow-up routing, empty time windows) and a regression gate, all committed locally and not deployed.
+
+**Done**
+- [NomBot] **Planner v2** scored full-plan accuracy 72.5% vs 51.3% today after step 3, then 74.5% after step 4's data check. Wrong answers fell from 26.8% to 6.6%, and declines on unanswerable questions rose from 50.6% to 83.1%. The switch stays off.
+- [NomBot] **Ohio place filter** (`d77a031`): a place with no direction word now matches donor or recipient. The chip shows the side ("From Ohio", "To Ohio"), and every "Searched" sentence is built from the same filters as the chips.
+- [NomBot] **Can't-answer suggestions** (`70caa86`): one shared module builds each suggestion from the question's own details, widens at most one, and checks it against the data first. The Detroit and 2023 inventions are gone for "which DAF holders give to veterans".
+- [NomBot] **Follow-up vs new question** (`8b68b40`, `85f5751`): "what is DAF" after a Texas answer now gets a fresh definition. Held-out follow-up pairs rose from 73.2% to 100% (41/41).
+- [NomBot] **Empty time windows** (`44a8e53`): Grants and News show the next window with results plus one notice ("Showing 3 grants announced this week"). News shows its 176 stories.
+- [NomBot] **Gift org linker**: recipients linked rose from 62 to 88 of 323, and donors from 48 to 65 of 428. New links were checked by hand, and the Vanderbilt tie was fixed at the cause.
+- [NomBot] **"Shelters" regression** (`b66b957`): the "best foundation" topic fix split "homeless shelters" into two topics, which cost 5 answer-suggestion tests. Fixed by keeping a phrase whole when the data knows it as one topic.
+- [NomBot] **Regression gate** is partway through about 60 suites, and several failures predate today's fixes. Still failing: `answer-cache` (3), `multireq`, `llm-cli` (2), and People board-seat (5).
+- [NomBot] **Cross-page checks** passed 153/155 (up from 143/155) after the grants-topic fix.
+- [Admin] **Subscription cap** of 85% on 7-day use, with a guard script. Use was 75% when set. The gate agent stops at 83% and defers heavy suites at 80%.
+- [Admin] **Memory pressure** stopped the :3000 and :3002 servers. :3002 was restarted on the newest code, and :3000 stays off.
+
+**Decisions**
+- [NomBot] **Regression rule:** after every fix, rerun all suites and the cross-page test, and block shipping if anything that used to pass breaks.
+- [NomBot] **General fixes only:** each fix goes into shared code, not a patch for one phrase.
+- [NomBot] **Deploy together:** ship all fixes at once, after the regression gate and browser test pass.
+
+**Next**
+- [NomBot] **Finish the gate:** about 7 suites remain, then two cross-page runs, then the 26-metric browser test.
+- [NomBot] **Open bugs:** "Tell me about X" read as the town of Tell, Indiana. The post-answer chips still add details the user didn't ask for. Rewording stays at 80% against a 90% target.
+
 ## 2026-12-04 (Friday)
 
 *Hours worked: 8h · 0 commits · 156 messages*
