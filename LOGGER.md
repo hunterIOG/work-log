@@ -2,6 +2,35 @@
 
 Daily summary of NomBot, GrantRadar and imnet work, written each night from Claude Code chats and git commits.
 
+## 2026-12-08 (Tuesday)
+
+*Active in Claude Code: ~5h 26m (estimate) · 0 commits · 100 messages*
+
+**Summary:** Built, browser-tested and hardened a typo-tolerant org-name finder for NomBot across rounds 1–9, added the PhilanthroMap link, and produced an IoG tools-tour video, with the deploy held pending a clean round.
+
+**Done**
+- [NomBot] **Typo fix** on held-out phrases: misspelled searches fixed 0% → 82.9%, wrong word chosen 0%, correct searches left alone 101/101, grants box finds the right org 32.9% → 75.7%.
+- [NomBot] **Browser stress loop** (typed into the home box, desktop and 390 px) found 9, 5, 4, 3 problems in rounds 1–4. Round 9 scored 61/63 (96.8%) on the fixed set and 30/32 (93.8%) on fresh phrases, with p90 search time 25 s → 15 s.
+- [NomBot] **Round 1–8 fixes** include "nes"/"grantt" generalization, the Iowa food bank "which one?" chooser, the "Spelling fixed · Did you mean" line merged into one, "grants to <org> in <state>" opening that org's grants, and Sierra Club ranked above Sierra Club Foundation.
+- [NomBot] **Round 9 fixes**: Save the Children right-org 26/60 → 49/60 (wrong org 3.3% → 1.7%), funder typos fixed 25% → 55%, "a s p c a" news 0/40 → 40/40, Habitat Chicago grants opening 15/40 → 23/40.
+- [NomBot] **Fix round 6–8**: Doctors Without Borders held-out set 27 → 56 of 60 big orgs open Grants. Spaced acronyms ("y m c a") 360/360 held-out. Salvation Army, Girl Scouts and Red Cross cases fixed.
+- [NomBot] **Older bugs found** by the loop: answer text and table amounts disagreeing ($91.0M vs $117.2M) and a wrong "Largest funder" column, both fixed.
+- [NomBot] **Regression gate**: all suites pass (23/23 at `b235aca`), cross-page sim 230/256 pages. The failures that remain were already failing before the typo work. A Boise youth shelters break cleared on re-run.
+- [NomBot] **PhilanthroMap link** added under the county map (`dc59028`) with click tracking, one line on desktop and 390 px, not deployed yet.
+- [Admin] **Tools-tour video** (62 s, then an end-to-end remake at 76.5 s) shows each question opening the real tool already on its answer. Plus a private interactive page.
+- [Admin] **Hours** logged for Dec 5–7 in `hours.json`.
+
+**Decisions**
+- [NomBot] **Silent fix plus "Did you mean"**: fix silently when one org clearly wins, ask only when matches are close, to avoid an extra turn on obvious typos.
+- [NomBot] **Stress loop with UI/UX check** gates "done": agent numbers never replace the browser run, and repeated or messy screens block it.
+- [NomBot] **Deploy held** until the last fix round and a clean regression check, so everything ships together before the Dec 14 launch.
+- [Admin] **NomBot hours** go only to the work log, not the Project Planner.
+
+**Next**
+- [NomBot] **Round 9 regressions**: YMCA and Boy Scouts news slowed to 92 s with no stories, "grants to the m d a" opens an org search, and a Walton Family Foundation Arkansas state filter looks wrong.
+- [NomBot] **Regression check at `32f63ef`**, then a deploy decision. Also unresolved: a new "nonprofits in springfield" short-name failure.
+- [NomBot] **Provide Philanthropy Together questions** due Dec 9.
+
 ## 2026-12-05 (Saturday)
 
 *Active in Claude Code: ~7h 36m (estimate) · 0 commits · 129 messages*
