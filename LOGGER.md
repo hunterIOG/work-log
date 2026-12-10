@@ -2,6 +2,33 @@
 
 Daily summary of NomBot, GrantRadar and imnet work, written each night from Claude Code chats and git commits.
 
+## 2026-12-09 (Wednesday)
+
+*Active in Claude Code: ~8h 24m (estimate) · 0 commits · 143 messages*
+
+**Summary:** Shipped the NomBot typo-fix round to production, queued the home tiles and "You might like" dice behind a regression check, and released progress-bar 0.37.0.
+
+**Done**
+- [NomBot] **Typo fixes** (23 fixes across rounds 2–10) are live at `61f03e9`. Round 10 scored 63/63 (100%) on the fixed set and 31/32 (97%) on fresh phrases. Slowest 10% (p90) is 11 s on desktop and 10 s at 390 px, and nothing scrolls sideways.
+- [NomBot] **Dev error badge** is gone: 538 dev errors down to 0. All 29 test suites pass and the production build passes.
+- [NomBot] **Live check after deploy:** the build took 101 s with 162 pages generated, and the live server corrected "nes about gates foundaton", "grants to the m d a" and "grants to save the childrn". It left "ford foundation grants" as typed.
+- [NomBot] **Stress test** of 134 scenarios (94 typo searches, 20 user flows, 20 edge cases) at 1400 and 390 px is built in a durable folder. The baseline on the live copy has 0 error pages, 0 server errors and 0 console errors. The only failure is Walton grants naming Rotary International.
+- [NomBot] **"grants by IOG"** was traced to two causes: the acronym matcher doesn't handle "on" in the org name, and short words match inside longer ones ("iog" in "Halicioglu"). Both fixes were added to the current fix round.
+- [NomBot] **Home page tiles and "You might like" dice** are built on branch `home-discovery` (`61d773d`), with 5 live-count tiles and an SVG dice icon. The Foundations page cold load fell from 181.7 s to 9.2 s on this code, and the tile counts match direct SQL counts in 57 checks.
+- [NomBot] **Codex CLI** `0.175.0` is installed and called through the wrapper `~/.claude/scripts/codex-ask.sh`, because this version has no MCP server mode. `AGENTS.md` points to `CLAUDE.md`.
+- [Admin] **progress-bar plugin 0.37.0** is released to `main`, with the Topology and Log tabs removed and finished stopped jobs moving to DONE again. 366 of 366 plugin tests pass.
+- [Admin] **Briefs and plans** are written for the answerSpec v2 stress loop and the "Tax filings by year" org page, modeled on ProPublica.
+
+**Decisions**
+- [NomBot] **Walton, El Cajon and news-feed names:** show the filed name on Walton grants, keep both El Cajon mentions, and fix the news-feed short names.
+- [NomBot] **Home tiles ship after the check:** the agent's regression check and a browser run must both pass first. The Foundations page, still about 9 s, is accepted until the speed round fixes it.
+- [NomBot] **Nothing goes live without measured benchmarks:** agents must prove every bar, then the browser run is rechecked, then the deploy OK is given.
+- [NomBot] **"You might like" uses random cards** from quality pools with no personalization, and an icon instead of an emoji.
+
+**Next**
+- [NomBot] **Home tiles regression check:** finish it, then create the 3 Foundations summary tables (about 1.11 GB) in production and deploy.
+- [NomBot] **Queue after that:** the filed-names and IOG fix round, Tax filings by year, the speed round, then answerSpec v2.
+
 ## 2026-12-08 (Tuesday)
 
 *Active in Claude Code: ~5h 26m (estimate) · 0 commits · 100 messages*
