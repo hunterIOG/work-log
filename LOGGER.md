@@ -2,6 +2,32 @@
 
 Daily summary of NomBot, GrantRadar and imnet work, written each night from Claude Code chats and git commits.
 
+## 2026-12-10 (Thursday)
+
+*Active in Claude Code: ~4h 01m (estimate) · 0 commits · 109 messages*
+
+**Summary:** Coverage note and home tiles both passed their agent gates, the coverage note also passed a browser check clean and is ready to deploy, and the speed round started.
+
+**Done**
+- [NomBot] **Coverage note** passed my own browser check: 0 new failures across 134 scenarios at desktop and phone widths, p90 unchanged (7.0 s desktop, 4.0 s phone), 0 of 20 not-found pages wrong. Branch `coverage-note-r2`, commit `0ae935e`, ready to deploy.
+- [NomBot] **False note bug** found and fixed: "st judes childrens hospital" wrongly showed "no IRS filing" for St Jude. After the fix: 0 false notes on 93 real orgs, 28/28 no-filing groups show the reason, 17/17 show news when it exists.
+- [NomBot] **Coverage note timing** added +208 ms warm p90 against a ≤ +300 ms target, and 30/30 known orgs are unchanged.
+- [NomBot] **Test comparison** against live: 0 new failures in 42 suites. 13 suites fail identically on both builds. One check, `test:multireq` F01, is flaky on both.
+- [NomBot] **Home tiles** (`home-discovery`, `f985cdc`) passed the agent gate. Foundations first row drops from 182 s to 9.2 s cold, summary tables match raw lines 57/57, and home counts match the database 7/7.
+- [NomBot] **Summary tables** for Foundations are 3 tables, 1.11 GB, built in 3–6 min. Without them the page falls back to the raw lines.
+- [NomBot] **Speed round** agent started on top of the coverage-note build, with a whole-app no-regression list.
+- [Admin] **To-do queue** fixed to the `(after <job>)` blocker format: speed round, then Tax filings, then answerSpec v2, then the PhilWiki rename.
+
+**Decisions**
+- [NomBot] **Held the speed round** until the home-tiles and coverage-note browser checks finished, so shared code and database load wouldn't skew timings.
+- [NomBot] **Renamed to PhilWiki**: user-facing text only. Server service, database names, deploy branch and folders stay as they are unless you say otherwise.
+- [NomBot] **Flows runs** must use the same slowdown setting on both builds, so Stop checks compare fairly.
+
+**Next**
+- [NomBot] **Deploy decision** for the coverage note (`0ae935e`), waiting on your answer.
+- [NomBot] **Foundations tables**: approve creating them in production when the home tiles deploy.
+- [NomBot] **PhilWiki rename** after the coverage-note deploy.
+
 ## 2026-12-09 (Wednesday)
 
 *Active in Claude Code: ~8h 24m (estimate) · 0 commits · 143 messages*
