@@ -2,9 +2,39 @@
 
 Daily summary of NomBot, GrantRadar and imnet work, written each night from Claude Code chats and git commits.
 
+## 2026-12-14 (Monday)
+
+*Hours worked: 4.25h (9:13am–6:32pm, 304 min inactive removed) · 14 commits · 83 messages*
+
+**Summary:** Hunter shipped the PhilWiki rename and logo, then built GiveWiki's wiki-edit features and a Contact us form with email alerts.
+
+**Done**
+- [NomBot] **Home page** cleaned up into one aligned column with quieter stats, and the "$847B" line and the "Test version" footer were removed. 134 scenarios passed with 0 failures at desktop and phone width.
+- [NomBot] **Live stat counts** now tick about once a minute while the page is open. Each check costs about 2 ms.
+- [NomBot] **Chip panel** now swaps the stats area instead of pushing the page down. Layout shift is 0.
+- [NomBot] **Rename to PhilWiki** with a blocks-style "P" logo, a "Sign in to PhilWiki" card and a new philwiki.vercel.app link. The old nombot.vercel.app link redirects to it. It went live with 0 "NomBot" in the page text.
+- [NomBot] **Add a missing organization** and **Suggest a sourced change** are built, and both are reviewed before they show. They cover orgs like Philanthropy Together, which is fiscally sponsored and has no 990 of its own. Org pages show only the newest approved community note per field. The agent's checks went from 96/96 to 107/107.
+- [NomBot] **Claim your page** is built. It uses a verified work email at the org's website domain and passes 184 checks. "Add an organization" was added to the sidebar under Browse.
+- [NomBot] **Sponsored-project measurement** found 4,037 fiscally sponsored projects missing from the app. They hold $703M from 1,141 funders. About 3,000 good pages are expected from a first pass.
+- [NomBot] **Launch build for GiveWiki** has the new name and a tile "G" logo. Anyone can search and read without an account. Page copy is at grade 8 or below. For example, the About page went from 7.8 to 4.2, and Data sources from 10.8 to 6.3. Visitors without an account get AI-answer caps.
+- [NomBot] **Contact us** replaces the beta strip text. Its popover takes a message, up to 3 images and an email, and feedback lands on `/admin/feedback`. A Google Apps Script emails each submission to Hunter. It was switched from MailApp to GmailApp after MailApp silently dropped mail.
+- [NomBot] **Production changes** for the launch: migration 154 was applied to the database, sign-in now points to givewiki.vercel.app, and the launch build was pushed to AWS.
+- [Admin] **Hours log** is being filled in for the missing days, Dec 8–14. Dec 9 is logged at the 8-hour cap, below the invoiced 9.5 hours.
+
+**Decisions**
+- [NomBot] **Chip panel option B** (swap the area) was chosen over a dropdown or popover, so nothing below moves.
+- [NomBot] **Newest community note only** is shown per field, with older notes kept in review history.
+- [NomBot] **Indexable site**: the "noindex" header was removed so search engines can list GiveWiki.
+- [NomBot] **Wiki features held back** from launch night. Add org, Suggest edit and Claim your page ship after the GiveWiki launch.
+
+**Next**
+- [NomBot] Verify the live GiveWiki site after deploy, then switch the philwiki and nombot redirects to givewiki.
+- [NomBot] Deploy the wiki features (migrations 152 and 153), renamed to GiveWiki.
+- [NomBot] Start the sponsored-projects seed.
+
 ## 2026-12-10 (Thursday)
 
-*Active in Claude Code: ~4h 01m (estimate) · 0 commits · 109 messages*
+*Hours worked: 4.75h (12:56am–11:19pm, 1102 min inactive removed) · 0 commits · 109 messages*
 
 **Summary:** Coverage note and home tiles both passed their agent gates, the coverage note also passed a browser check clean and is ready to deploy, and the speed round started.
 
@@ -30,7 +60,7 @@ Daily summary of NomBot, GrantRadar and imnet work, written each night from Clau
 
 ## 2026-12-09 (Wednesday)
 
-*Active in Claude Code: ~8h 24m (estimate) · 0 commits · 143 messages*
+*Hours worked: 8h (12:04am–11:42pm, 914 min inactive removed) · 0 commits · 143 messages*
 
 **Summary:** Shipped the NomBot typo-fix round to production, queued the home tiles and "You might like" dice behind a regression check, and released progress-bar 0.37.0.
 
@@ -57,7 +87,7 @@ Daily summary of NomBot, GrantRadar and imnet work, written each night from Clau
 
 ## 2026-12-08 (Tuesday)
 
-*Active in Claude Code: ~5h 26m (estimate) · 0 commits · 100 messages*
+*Hours worked: 7h (9:00am–11:45pm, 559 min inactive removed) · 0 commits · 100 messages*
 
 **Summary:** Built, browser-tested and hardened a typo-tolerant org-name finder for NomBot across rounds 1–9, added the PhilanthroMap link, and produced an IoG tools-tour video, with the deploy held pending a clean round.
 

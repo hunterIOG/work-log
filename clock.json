@@ -234,5 +234,40 @@
     "inactive_min": 281,
     "break_min": 0,
     "offline_min": 60
+  },
+  "2026-12-08": {
+    "start": "9:00am",
+    "end": "11:45pm",
+    "inactive_min": 559,
+    "break_min": 0,
+    "offline_min": 90
+  },
+  "2026-12-09": {
+    "start": "12:04am",
+    "end": "11:42pm",
+    "inactive_min": 914,
+    "break_min": 0,
+    "offline_min": 0
+  },
+  "2026-12-10": {
+    "start": "12:56am",
+    "end": "11:19pm",
+    "inactive_min": 1102,
+    "break_min": 0,
+    "offline_min": 45
+  },
+  "2026-12-11": {
+    "start": "1:44am",
+    "end": "1:47pm",
+    "inactive_min": 689,
+    "break_min": 0,
+    "offline_min": 0
+  },
+  "2026-12-14": {
+    "start": "9:13am",
+    "end": "6:32pm",
+    "inactive_min": 304,
+    "break_min": 0,
+    "offline_min": 5
   }
 }
