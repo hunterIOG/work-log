@@ -2,6 +2,26 @@
 
 Daily summary of NomBot, GrantRadar and imnet work, written each night from Claude Code chats and git commits.
 
+## 2026-12-16 (Wednesday)
+
+*Active in Claude Code: ~0h 00m (estimate) · 0 commits · 1 messages*
+
+**Summary:** Diagnosed a GiveWiki out-of-memory crash loop and prepared a fix that is waiting on approval. Three other changes are built but not yet deployed.
+
+**Done**
+- [imnet] **GiveWiki crash loop** diagnosed. It has crashed 20+ times since 21:35 UTC on 12/15. A crash comes every 10–12 minutes, each followed by about 6 minutes of downtime.
+- [imnet] **Server fix** prepared: turn off the startup warm-up that fills memory, turn off crash dumps, then restart. It is held for approval.
+- [imnet] **B1 median tile** built on its own branch. It is waiting for the combined deploy.
+- [imnet] **B14 + B19 changes** pass their tests. The last suites are still running and nothing is committed yet.
+- [imnet] **Match fix** passes its regression test. The last tests are still running and nothing is committed yet.
+
+**Decisions**
+- [imnet] **Fix held for approval:** the server change (warm-up off, crash dumps off, restart) waits for an explicit yes before it runs.
+
+**Next**
+- [Admin] **AWS sign-in** has expired again. Sign in again, then apply the GiveWiki fix.
+- [imnet] **Combined deploy** of B1, B14 + B19 and the match fix once the remaining tests finish and the work is committed.
+
 ## 2026-12-14 (Monday)
 
 *Hours worked: 4.25h (9:13am–6:32pm, 304 min inactive removed) · 0 commits · 111 messages*
