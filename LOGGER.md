@@ -2,6 +2,27 @@
 
 Daily summary of NomBot, GrantRadar and imnet work, written each night from Claude Code chats and git commits.
 
+## 2026-12-17 (Thursday)
+
+*Active in Claude Code: ~0h 03m (estimate) · 0 commits · 6 messages*
+
+**Summary:** Verified the NomBot API and base URL are healthy after the GiveWiki crash loop, and scheduled the handoff meeting with Craig.
+
+**Done**
+- [NomBot] **Base URL** confirmed unchanged. The WayToMatter default in `src/lib/nombot/config.ts` still points at the live server, kept by name through the AWS move.
+- [NomBot] **Endpoints** `/api/v1/match` and `/api/v1/org/locations` answer on both the live server and the Vercel deployment, returning 401 "key needed", so they are up and checking keys.
+- [NomBot] **Crash loop** ended: 0 GiveWiki crashes in the last 24 h and 0 since the fix at 11:16 AM PT on Dec 16. The loop had run roughly every 5 min from the evening of Dec 15.
+- [NomBot] **Server log** shows org lookups shaped like WayToMatter's ("org name + city + state") answered in 4–9 s, the latest at 2:46 AM PT today, with no auth or key errors.
+- [NomBot] **Craig's report** diagnosed: the app likely failed during the crash window, or `NOMBOT_BASE_URL` / `NOMBOT_API_KEY` on Vercel is wrong. No WayToMatter env var change was made on our side.
+- [NomBot] **Handoff meeting** with Craig set for tomorrow (Dec 18) at 12 PM, with a Zoom invite coming from Craig.
+
+**Decisions**
+- **Reply to Craig:** tell him the base URL has not changed rather than issue a new one, because the live server and API tested fine.
+
+**Next**
+- **Vercel env vars:** have whoever set `NOMBOT_BASE_URL` and `NOMBOT_API_KEY` show the values, since the log does not name the caller.
+- **Handoff meeting:** prepare for the Dec 18 meeting with Craig.
+
 ## 2026-12-16 (Wednesday)
 
 *Active in Claude Code: ~0h 00m (estimate) · 0 commits · 1 messages*
