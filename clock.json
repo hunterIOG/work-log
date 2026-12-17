@@ -269,5 +269,19 @@
     "inactive_min": 304,
     "break_min": 0,
     "offline_min": 5
+  },
+  "2026-12-15": {
+    "start": "7:57am",
+    "end": "8:44pm",
+    "inactive_min": 547,
+    "break_min": 0,
+    "offline_min": 0
+  },
+  "2026-12-16": {
+    "start": "8:16am",
+    "end": "4:05pm",
+    "inactive_min": 288,
+    "break_min": 0,
+    "offline_min": 0
   }
 }

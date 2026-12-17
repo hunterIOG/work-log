@@ -25,7 +25,7 @@ Daily summary of NomBot, GrantRadar and imnet work, written each night from Clau
 
 ## 2026-12-16 (Wednesday)
 
-*Active in Claude Code: ~0h 00m (estimate) · 0 commits · 1 messages*
+*Hours worked: 3h (8:16am–4:05pm, 288 min inactive removed) · 0 commits · 1 messages*
 
 **Summary:** Diagnosed a GiveWiki out-of-memory crash loop and prepared a fix that is waiting on approval. Three other changes are built but not yet deployed.
 
