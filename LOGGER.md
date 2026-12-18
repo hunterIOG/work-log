@@ -4,7 +4,7 @@ Daily summary of NomBot, GrantRadar and imnet work, written each night from Clau
 
 ## 2026-12-17 (Thursday)
 
-*Active in Claude Code: ~1h 28m (estimate) · 0 commits · 42 messages*
+*Hours worked: 1.5h (11:36am–5:41pm, 277 min inactive removed) · 0 commits · 42 messages*
 
 **Summary:** Moved heavy NomBot test work onto the hunty Linux machine, cleared home-chips with 0 regressions, and refreshed hunty's test database to match live AWS.
 
