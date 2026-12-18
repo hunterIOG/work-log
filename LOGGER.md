@@ -4,24 +4,32 @@ Daily summary of NomBot, GrantRadar and imnet work, written each night from Clau
 
 ## 2026-12-17 (Thursday)
 
-*Active in Claude Code: ~0h 03m (estimate) · 0 commits · 6 messages*
+*Active in Claude Code: ~1h 28m (estimate) · 0 commits · 42 messages*
 
-**Summary:** Verified the NomBot API and base URL are healthy after the GiveWiki crash loop, and scheduled the handoff meeting with Craig.
+**Summary:** Moved heavy NomBot test work onto the hunty Linux machine, cleared home-chips with 0 regressions, and refreshed hunty's test database to match live AWS.
 
 **Done**
-- [NomBot] **Base URL** confirmed unchanged. The WayToMatter default in `src/lib/nombot/config.ts` still points at the live server, kept by name through the AWS move.
-- [NomBot] **Endpoints** `/api/v1/match` and `/api/v1/org/locations` answer on both the live server and the Vercel deployment, returning 401 "key needed", so they are up and checking keys.
-- [NomBot] **Crash loop** ended: 0 GiveWiki crashes in the last 24 h and 0 since the fix at 11:16 AM PT on Dec 16. The loop had run roughly every 5 min from the evening of Dec 15.
-- [NomBot] **Server log** shows org lookups shaped like WayToMatter's ("org name + city + state") answered in 4–9 s, the latest at 2:46 AM PT today, with no auth or key errors.
-- [NomBot] **Craig's report** diagnosed: the app likely failed during the crash window, or `NOMBOT_BASE_URL` / `NOMBOT_API_KEY` on Vercel is wrong. No WayToMatter env var change was made on our side.
-- [NomBot] **Handoff meeting** with Craig set for tomorrow (Dec 18) at 12 PM, with a Zoom invite coming from Craig.
+- [NomBot] **hunty worker** is set up: a production GiveWiki build takes 33 s there, with 3 dispatch scripts on the Mac to start jobs, check status and set up branch folders.
+- [NomBot] **home-chips** passed the full stress test with 0 regressions: 130/134 on desktop and phone, the same as the live build (a92cdb9). The chip test passed 80/80.
+- [NomBot] **Stress test failures** were 4, shared by both builds: 2 from hunty's missing API key (research mode off) and 2 from the test expecting a `localhost` address.
+- [NomBot] **User sim on hunty** ran with Claude driving hunty's own Chromium and scored home-chips the same as live, 9/25 on both. The score was held down by hunty's setup gaps.
+- [NomBot] **Existing issues found** by the sim on both builds: a $275.9M income header that is the 2023 figure while the 2024 table shows $241.6M, a "$1.6B in listed grants" figure that looks wrong, a stale heading after closing a chip panel, clipped buttons in the Research chip panel, a "30 results" vs 164 count mismatch for screen readers, and 13 px text below the 14 px minimum.
+- [NomBot] **Database copy:** a full export of live AWS (14.5 GB, read-only, 2 h 26 min) was restored on hunty in 47 min with 0 errors. It now matches live: 184/184 tables, 143 migrations, 2,044,150 orgs and 6,418 news stories. User-data tables came over empty.
+- [NomBot] **Live check:** WayToMatter's base URL is unchanged and the endpoints are up, with 0 crashes in the 24 h since the 11:16 AM PT fix.
+- [Admin] **Hours logged** for Dec 15 (3.75 h) and Dec 16 (3 h) in `hours.json`.
+- [Admin] **Codex usage** is 1% of the weekly limit, on the premium seat, resetting Wed Dec 23.
+- [Admin] **Fellowship schedule** gathered: fall product final delivery is Mon Jan 18 and the program ends June 16.
 
 **Decisions**
-- **Reply to Craig:** tell him the base URL has not changed rather than issue a new one, because the live server and API tested fine.
+- [NomBot] **Full database copy** instead of only the 22 missing tables, because 24 migrations also changed existing tables and a partial copy would still differ from live.
+- [NomBot] **Copy streamed over Tailscale** straight to hunty, because the AWS server's role can't write to S3 and this needed no permission changes or AWS keys on hunty.
+- [NomBot] **Tests use a local copy** instead of production AWS, to avoid load on live users and a roughly $380/month test clone.
+- [NomBot] **Sims run on hunty** with Claude driving hunty's Chromium, which takes the load off the Mac.
 
 **Next**
-- **Vercel env vars:** have whoever set `NOMBOT_BASE_URL` and `NOMBOT_API_KEY` show the values, since the log does not name the caller.
-- **Handoff meeting:** prepare for the Dec 18 meeting with Craig.
+- [NomBot] **Signed-in check** for home-chips, then deploy once approved.
+- [NomBot] **Research mode on hunty** needs a working API key before answer quality can be tested.
+- [NomBot] **Old Nov 18 database** (65 GB) awaits a decision on whether to drop it.
 
 ## 2026-12-16 (Wednesday)
 
