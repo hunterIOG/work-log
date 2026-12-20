@@ -2,6 +2,30 @@
 
 Daily summary of NomBot, GrantRadar and imnet work, written each night from Claude Code chats and git commits.
 
+## 2026-12-19 (Saturday)
+
+*Active in Claude Code: ~0h 31m (estimate) · 0 commits · 9 messages*
+
+**Summary:** Shipped and merged the Codex usage meter for the progress-bar plugin, fixed a lock race, and diagnosed why the meter didn't show on Hunter's Mac.
+
+**Done**
+- [Admin] **Codex meter** built and merged as PR #10 (progress-bar 0.38.0). It shows `Codex 1% 7d` beside the Team meter, refreshes every 30 minutes at no token cost, and has its own `codexMeter` switch. Tests went from 366 to 376 passing.
+- [Admin] **Stress-test loop** on PR #10 passed all 10 scenarios in 3 clean rounds in real Claude Code sessions. It covered 30 real Codex calls, no leftover processes and no memory creep.
+- [Admin] **Lock race** fixed in PR #11 (0.38.1) and merged. Both meters now share one lock helper, `hooks/lock.ts`. Orders that called twice dropped from 512 to 0 (2 sessions) and from 1,566 to 0 (3 sessions). Tests went from 376 to 380 passing.
+- [Admin] **Codex not found** on Hunter's Mac was diagnosed. Codex is installed under nvm, which the plugin didn't search, and the stress loop missed it because its terminal already had nvm on the path.
+- [Admin] **nvm lookup fix** is open in PR #12 (0.38.2). It searches nvm, volta, fnm, mise, asdf, bun, npm-global, pnpm and Homebrew, and the Team meter and Connectors tab use the same lookup. The meter showed in 3 of 3 bare-path sessions, up from 0 of 1. Tests went from 380 to 383 passing, with 13 new shell lookup tests.
+- [Admin] **Codex usage check** found 1% of the weekly limit used, resetting Wed Dec 23.
+- [Admin] **Keith message** drafted, asking him to top up the Claude API credits that power GiveWiki research mode.
+
+**Decisions**
+- [Admin] Both meters share **one lock** instead of separate fixes, so they can't both probe at once.
+- [Admin] The nvm fix was **tested in a bare-minimum environment**, because that is the gap the first stress loop missed.
+
+**Next**
+- [Admin] Merge PR #12 so the update brings the Codex meter fix to the installed plugin.
+- [GrantRadar] Run `aws login` to check the live GiveWiki server for API credit errors.
+- [Admin] Check why hunty is offline over SSH (Tailscale shows it offline).
+
 ## 2026-12-17 (Thursday)
 
 *Hours worked: 1.5h (11:36am–5:41pm, 277 min inactive removed) · 0 commits · 42 messages*
