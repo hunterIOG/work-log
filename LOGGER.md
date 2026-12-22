@@ -2,6 +2,37 @@
 
 Daily summary of NomBot, GrantRadar and imnet work, written each night from Claude Code chats and git commits.
 
+## 2026-12-21 (Monday)
+
+*Hours worked: 5.5h (10:00am–7:35pm, 244 min inactive removed) · 24 commits · 52 messages*
+
+**Summary:** imnet got an IoG-style landing page, a phone and desktop Apple-style rebuild, an interaction audit and ordered one-tap saves, while NomBot's live site was audited for Apple design rules and a fix branch was built and tested.
+
+**Done**
+- [imnet] **Landing page** now uses IoG's voice and look: a "Generosity Together / With your Friends" hero, one system font, a photo collage that rotates a tile every 3.5 s, no periods in headlines, and six repetitive lines cut (PR #25).
+- [imnet] **Font audit** found serif and monospace text. Both are gone, and test B-054 confirms 1 font across 4 pages.
+- [imnet] **Codex repetition check** (`npm run check:repetition`) found 30 repeated-action and copy issues across 10 pages. All were fixed, and 15 more followed later. Fixes include one Follow per organization per page, a single header sign-in link, and the "Foundation Foundation" bug.
+- [imnet] **Phone checks** are now automatic (`npm run check:mobile`, 18 to 19 pages at 390 px). They fixed field zoom, cut-off names on Discover and Giving, and small tap targets. Seven phone layouts shipped in PR #23.
+- [imnet] **Apple-style UI** shipped (B-061, B-062): a phone tab bar, Large Titles, bottom sheets with a grabber, map pin grouping, and a Mac-style desktop sidebar from 1024 px (PR #24). All 128 e2e tests passed.
+- [imnet] **Interaction audit** measured 1,854 controls. 156 of 500 buttons had no press feedback. Codex gave 21 findings, which were fixed along with 7 follow-ups. They include a shared 97% press, 44 px touch targets, and swipe-to-close sheets with a discard prompt (PR #26, 129/129 e2e).
+- [imnet] **Ordered one-tap saves** (B-065, B-066) shipped as PR #27. Each tab numbers its saves, the database ignores older ones, and a cross-tab lock was proven with 2 live database connections. The feed filter pill now switches at the tap (0.07–0.15 s, down from 0.4–1.4 s). Unit tests: 221/221.
+- [imnet] **Security** work: Next.js patched to 16.4.6, leaving 0 production vulnerabilities.
+- [NomBot] **Apple HIG audit** of live GiveWiki passed 3 of 8 checks on desktop and 4 of 8 on phone. It found blank pages up to 4.0 s, a 1.68:1 focus ring, and 247 of 491 phone tap targets too small. The sim metric set grew from 26 to 34.
+- [NomBot] **HIG fix branch** covers redirect skeletons, a 6.8:1 focus ring, a 44 px phone tap rule and non-color selection cues. It passed the stress suite 134/134 on desktop and phone, and was still finishing comparison runs.
+- [NomBot] **Pronoun bug cause:** "she" was treated as a typo of "the" (360× more common). Protecting all 28,462 dictionary words fixed it, and an 18-question test across 6 search boxes passes.
+- [NomBot] **Second design review** scored hierarchy, typography, layout and polish from 2 to 3 out of 5. It found a 473 px layout jump when a research answer lands and live research answers timing out after 35 s.
+- [Admin] **Codex audit hooks:** every Claude Code change is now reviewed in the background by `gpt-6.3-astra`. The audit script itself got about 10 fixes (locking, symlinks, settled reads).
+
+**Decisions**
+- [imnet] **Volunteer-hours note** stays removed (option A), so Codex won't flag it again.
+- [imnet] **Hero headline** stays "Generosity Together With your Friends", so Codex flags on it are skipped.
+- [imnet] **Ordered saves** were built with sequence numbers, so a quick on-then-off before closing the page can't leave support public.
+- [NomBot] **"Musuem" fix** was sent back as too broad. It would hide real names like Rasmuson Foundation, so only true misspellings of dictionary words should be dropped.
+
+**Next**
+- [NomBot] **Merge HIG fixes:** finish the baseline comparison, commit the fix branch, and check whether live research is down from API credits.
+- [imnet] **Migration:** it goes out at launch with `db:push`, once a hosted project is linked.
+
 ## 2026-12-19 (Saturday)
 
 *Active in Claude Code: ~0h 31m (estimate) · 0 commits · 9 messages*
