@@ -4,34 +4,42 @@ Daily summary of NomBot, GrantRadar and imnet work, written each night from Clau
 
 ## 2026-12-21 (Monday)
 
-*Hours worked: 5.5h (10:00am–7:35pm, 244 min inactive removed) · 24 commits · 52 messages*
+*Hours worked: 5.5h (10:00am–7:35pm, 244 min inactive removed) · 0 commits · 54 messages*
 
-**Summary:** imnet got an IoG-style landing page, a phone and desktop Apple-style rebuild, an interaction audit and ordered one-tap saves, while NomBot's live site was audited for Apple design rules and a fix branch was built and tested.
+**Summary:** Shipped four imnet PRs (Mac-style desktop sidebar, quieter landing page, Apple-style interaction audit, ordered one-tap saves) and ran Apple HIG audits on NomBot, ending with a `hig-fixes` branch with 0 regressions.
 
 **Done**
-- [imnet] **Landing page** now uses IoG's voice and look: a "Generosity Together / With your Friends" hero, one system font, a photo collage that rotates a tile every 3.5 s, no periods in headlines, and six repetitive lines cut (PR #25).
-- [imnet] **Font audit** found serif and monospace text. Both are gone, and test B-054 confirms 1 font across 4 pages.
-- [imnet] **Codex repetition check** (`npm run check:repetition`) found 30 repeated-action and copy issues across 10 pages. All were fixed, and 15 more followed later. Fixes include one Follow per organization per page, a single header sign-in link, and the "Foundation Foundation" bug.
-- [imnet] **Phone checks** are now automatic (`npm run check:mobile`, 18 to 19 pages at 390 px). They fixed field zoom, cut-off names on Discover and Giving, and small tap targets. Seven phone layouts shipped in PR #23.
-- [imnet] **Apple-style UI** shipped (B-061, B-062): a phone tab bar, Large Titles, bottom sheets with a grabber, map pin grouping, and a Mac-style desktop sidebar from 1024 px (PR #24). All 128 e2e tests passed.
-- [imnet] **Interaction audit** measured 1,854 controls. 156 of 500 buttons had no press feedback. Codex gave 21 findings, which were fixed along with 7 follow-ups. They include a shared 97% press, 44 px touch targets, and swipe-to-close sheets with a discard prompt (PR #26, 129/129 e2e).
-- [imnet] **Ordered one-tap saves** (B-065, B-066) shipped as PR #27. Each tab numbers its saves, the database ignores older ones, and a cross-tab lock was proven with 2 live database connections. The feed filter pill now switches at the tap (0.07–0.15 s, down from 0.4–1.4 s). Unit tests: 221/221.
-- [imnet] **Security** work: Next.js patched to 16.4.6, leaving 0 production vulnerabilities.
-- [NomBot] **Apple HIG audit** of live GiveWiki passed 3 of 8 checks on desktop and 4 of 8 on phone. It found blank pages up to 4.0 s, a 1.68:1 focus ring, and 247 of 491 phone tap targets too small. The sim metric set grew from 26 to 34.
-- [NomBot] **HIG fix branch** covers redirect skeletons, a 6.8:1 focus ring, a 44 px phone tap rule and non-color selection cues. It passed the stress suite 134/134 on desktop and phone, and was still finishing comparison runs.
-- [NomBot] **Pronoun bug cause:** "she" was treated as a typo of "the" (360× more common). Protecting all 28,462 dictionary words fixed it, and an 18-question test across 6 search boxes passes.
-- [NomBot] **Second design review** scored hierarchy, typography, layout and polish from 2 to 3 out of 5. It found a 473 px layout jump when a research answer lands and live research answers timing out after 35 s.
-- [Admin] **Codex audit hooks:** every Claude Code change is now reviewed in the background by `gpt-6.3-astra`. The audit script itself got about 10 fixes (locking, symlinks, settled reads).
+- [imnet] **Landing page** restyled in the Institute on Generosity (IoG) site's look and copy: one system font, no headline periods, hero "Generosity Together With your Friends", and a photo collage that rotates a tile every 3.5 s. Cut 5 more copy lines after a before/after review (PR #25).
+- [imnet] **Font audit** found serif and monospace text and two overlapping font settings. They are now one font, and test B-054 checks 4 pages.
+- [imnet] **Codex audit** now runs in the background after each code change (`gpt-6.3-astra`). Over the day it found dozens of real issues, most already fixed.
+- [imnet] **Repetition fixes:** Codex's 30 findings were cleaned up. The header has one "Join or sign in" link, there is one Follow per organization, "Foundation Foundation" is gone, and demo notes no longer repeat. Next.js upgraded to 16.4.6, leaving 0 production vulnerabilities.
+- [imnet] **Mobile pass:** new `npm run check:mobile` checks 18 pages at 390px. Fixed field zoom, truncated names on Discover and Giving, tap areas and badge sizes. Seven phone layouts shipped in PR #23, and test B-059 fails CI on sideways scroll.
+- [imnet] **Apple-style UI** (PR #24) adds a phone bottom tab bar, a Mac-style desktop sidebar, Large Titles, borderless cards, bottom sheets, cross-fade page changes and map pin grouping. Phone check is clean on all 19 pages, and 128 e2e tests pass.
+- [imnet] **Interaction audit** (PR #26) fixed Codex's 21 findings plus follow-ups. Follow now updates in place, every button shares one 97% press, small targets get 44px hit areas, and failed saves flip back with an error. 129 e2e tests pass.
+- [imnet] **Ordered saves** (PR #27, B-065) give each one-tap save a per-tab order and a cross-tab lock, so on-then-off ends off. Proved with 2 live database connections. Feed filter pill now switches in 0.07–0.15 s (B-066). Unit 221/221 and e2e 129/129 pass.
+- [NomBot] **HIG checklist and audit:** Apple's web-relevant rules are now 8 new user-sim metrics (26 → 34). Live NomBot passed 3 of 8 checks on desktop and 4 of 8 on phone. A second design-craft review found live research answers blank for 35 s before timing out.
+- [NomBot] **`hig-fixes` branch** (a57470f, pushed, not merged) has 0 regressions on 134/134 stress tests desktop and phone.
+
+  | Metric | home-chips | hig-fixes |
+  |---|---|---|
+  | Blank page over 1 s | 1 | 0 |
+  | Home focus stops at 3:1 or better | 3 of 29 | 27 of 29 |
+  | Phone tap targets under 44 px | 91 of 304 | 12 of 304 |
+  | Chips and tabs shown by color only | 2 | 0 |
+
+  Also fixed a pronoun bug ("she" was changed to "the") and narrowed the "Musuem" rule to hide 0.3% of home tiles.
+- [Admin] **Hours logged:** Dec 18 at 0.25 h, and Dec 21 as 6 h in the Project Planner.
 
 **Decisions**
-- [imnet] **Volunteer-hours note** stays removed (option A), so Codex won't flag it again.
-- [imnet] **Hero headline** stays "Generosity Together With your Friends", so Codex flags on it are skipped.
-- [imnet] **Ordered saves** were built with sequence numbers, so a quick on-then-off before closing the page can't leave support public.
-- [NomBot] **"Musuem" fix** was sent back as too broad. It would hide real names like Rasmuson Foundation, so only true misspellings of dictionary words should be dropped.
+- [imnet] **Volunteer-hours note stays removed**, so the form has no note about who sees logged shifts. Codex won't flag it again.
+- [imnet] **Headline kept** as "Generosity Together With your Friends", and Codex flags on it are skipped from now on.
+- [imnet] **Ordered server writes built** after the choice to close the rare "on, off, then close page" hole.
+- [NomBot] **Typo-fix cost accepted:** typo fixes went from 85.4% to 84.8% right, with 0 wrong fixes.
 
 **Next**
-- [NomBot] **Merge HIG fixes:** finish the baseline comparison, commit the fix branch, and check whether live research is down from API credits.
-- [imnet] **Migration:** it goes out at launch with `db:push`, once a hosted project is linked.
+- [imnet] **Apply the migration** with `db:push` at launch. No live project is linked yet.
+- [NomBot] **Review and deploy `hig-fixes`**, then run `aws login` to check whether live research is down from credits.
+- [NomBot] **Wake hunty** so heavy test runs leave the Mac.
 
 ## 2026-12-19 (Saturday)
 
