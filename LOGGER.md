@@ -21,32 +21,31 @@ Daily summary of NomBot, GrantRadar and imnet work, written each night from Clau
 
 ## 2026-12-23 (Wednesday)
 
-*Active in Claude Code: ~6h 07m (estimate) · 0 commits · 50 messages*
+*Hours worked: 7.25h · 17 commits · 50 messages*
 
-**Summary:** Fixed the live-site hang with a one-line request-flood fix, and shipped mobile/desktop UI polish plus message-poster pins for Discover.
+**Summary:** Fixed and shipped the NomBot request-flood hotfix, and landed 56 organisation posters and Apple-detail polish for imnet Discover.
 
 **Done**
-- [imnet] Merged **PR #31** (mobile press feedback): every tappable control now dims when pressed on a phone.
-- [imnet] Merged **PR #32** (detail audit): corners off the size scale 45 → 0, low-contrast text 64 → 4, phone fields under 44 px 16 → 0, mixed-height button rows 4 → 0, text under 11 px 4 → 0, small phone touch targets 812 → 486.
-- [imnet] Fixed **icon centring** on the Share plane, Comment bubble, Moved hand and invite Share (1.8 px off → 0.2 px on the Share plane), with a regression test that fails on the old code.
-- [imnet] Fixed the **tab bar blur** (moved out of the header) and the action-bar icons sitting on two heights (9 px apart), each with a test.
-- [imnet] Ran an 8-principle Apple audit: the release scores 4/8 on desktop and phone against live's 2/8 on desktop and 3/8 on phone.
-- [imnet] Found the **request flood** cause: Next's `optimisticRouting` guessed the side-panel layout wrong and refetched about every 2 ms. Setting `optimisticRouting: false` cut requests from about 30,000 to 2–3 per question (12/12 and 13/13 local checks pass).
-- [imnet] Deployed the flood fix **live** as a hotfix on top of the live build (9e26ce8). Live answers again after about 45 minutes of downtime (about 15:10–15:57 PST).
-- [imnet] Used 8 subagents playing organisation comms teams to build **56 message posters**. All numbers were checked against each organisation's own data, and the posters carry the AI-assisted label. Merged as PR #33 (browser tests 142/142 then 147/147).
-- [imnet] Merged **PR #34**: Discover keeps reading posts until it finds the poster, and photo pins no longer miscount. This added test B-074 (149/149 browser, 221/221 unit).
-- [imnet] Opened **PR #35** with all CI checks passing: one indexed query finds every poster (was up to about 294 requests per page load), and nearby and help lookups start earlier.
-- [Admin] Logged **4.25 h** for Dec 22 and added the 12/22 row to the Project Planner time log.
+- [NomBot] **Request flood** fixed with one config line, `optimisticRouting: false`. A new question or follow-up now sends 2–3 requests instead of about 30,000, checked on desktop and phone (12 of 12 request-count checks).
+- [NomBot] **Side panels** still open and close correctly after the fix. 13 of 13 checks pass, with 0 requests while a thread sits open for 8 s.
+- [NomBot] **Hotfix deployed** to live on top of the live build, with 0 restarts after the swap. Home loaded in 0.6 s and a research question returned a real answer.
+- [NomBot] **Outage** diagnosed and cleared. Live hung for about 45 minutes with the app at 84% CPU and no log lines, and was restarted. The flood is the likely cause but isn't proven.
+- [NomBot] **Stop on a follow-up** now puts its words back in the box and leaves the thread as it was (commit ef5a4aa).
+- [imnet] **Fine-detail audit** merged in PR #32. Off-scale corners fell from 45 to 0, low-contrast text from 64 to 4, phone fields under 44 px from 16 to 0, and small touch targets from 812 to 486.
+- [imnet] **Icon centring** fixed for the Share plane and 3 other icons. The Share plane in the action bar went from 2.5 px off to 0.5 px, and the regression test fails on the old code.
+- [imnet] **Tab bar blur** works again. The bar moved out of the header, and the phone action icons now sit on one line.
+- [imnet] **Poster pins:** 56 fictional organisations each got a poster from simulated comms-team agents, merged in PR #33. Every number on all 56 matches the organisation's own data.
+- [imnet] **Discover** shows posters whole and uncropped, and post pages use a 4:5 frame. The test suite passed 149 of 149.
+- [imnet] **Poster lookup** now runs as one query with an index, merged in PR #34 and finished in PR #35. It was up to about 294 requests per page load. Nearby events and help cards also start before the org list loads.
 
 **Decisions**
-- [imnet] Chose **message pins** written by the organisation over AI-generated images, to keep to the no-fabrication and dignity rules.
-- [imnet] Fixed the flood at its **cause** (one config line) rather than adding rate limits or per-link patches.
-- [imnet] Skipped the Codex findings that are deliberate or demo data (Harbor Table "Sign up", landing copy, repeated demo notes).
+- [NomBot] **Hotfix alone:** ship the flood fix by itself, because live can hang on any new question and the release branch still carries the misspelled-donor bug.
+- [imnet] **Message posters:** use organisation-style posters with no invented facts and no fake photos of people. Real organisations (ASPCA, Packard, Tabard) get none.
+- [imnet] **Skip poster-lookup migration at first:** database work was paused, so per-organisation queries came first and the one-query fix followed later.
 
 **Next**
-- [imnet] Merge PR #35, then ship **release-dec22** once the Stop-button and misspelled-donor fixes land.
-- [imnet] Watch the flaky **B-067** page-transition test (failed in 2 of 3 full runs).
-- [Admin] Replace the **AWS root** login with an IAM user and delete the root access key.
+- [imnet] **Test B-067** failed in 2 of 3 full runs, so it is flaky and needs a look.
+- [NomBot] **Release-dec22** ships once the misspelled-donor fix lands and is checked in the browser.
 
 ## 2026-12-21 (Monday)
 
