@@ -4,20 +4,27 @@ Daily summary of NomBot, GrantRadar and imnet work, written each night from Clau
 
 ## 2026-12-24 (Thursday)
 
-*Active in Claude Code: ~0h 00m (estimate) · 0 commits · 4 messages*
+*Hours worked: 0.5h · 0 commits · 5 messages*
 
-**Summary:** Fixed the NomBot Stop button so it restores the user's text and no longer duplicates turns, and the fix is merged into the release branch.
+**Summary:** Fixed the NomBot Stop button, merged three poster PRs, and restored 15 local images lost in a database reset.
 
 **Done**
-- [NomBot] **Stop button** fixed and merged into release-dec22; Stop now returns the user's words to the input box and a turn no longer shows twice. Nothing is deployed yet.
-- [NomBot] **Late navigation** bug fixed: each send now gets a ticket, and Stop cancels every earlier ticket plus the routing check, so the page no longer moves after Stop.
-- [NomBot] **Stop vs Send** split into separate buttons in both the research chat and the home search box. They were one reused button, so the click that stopped also submitted the form and cleared the restored text.
-- [NomBot] **Stop on a follow-up (button)** went from 0/6 to 6/6 passing (3 runs × 2 widths), and the Esc version went from 3/6 to 6/6.
-- [NomBot] **Stop-related journeys** went from 39/48 to 48/48 passing. Failing journeys in the full flow test dropped from 47 to 45.
-- [NomBot] **Stress and flood tests** held steady: stress is 134/134 on desktop and phone, and the flood test passes 12/12.
+- [NomBot] **Stop button** fixed and merged into release-dec22. Stop now returns your typed words to the box, and a turn no longer shows twice. Nothing is deployed yet.
+- [NomBot] **Late navigation bug** fixed. Each send gets a ticket, and Stop cancels every earlier ticket plus the routing check.
+- [NomBot] **Separate Stop and Send buttons** replace the single reused button, in both the research chat and the home search box. The old button sent the form on the same click that stopped it.
+- [NomBot] **Stop on a follow-up, via button,** went from 0/6 to 6/6. **Via Esc** it went from 3/6 to 6/6.
+- [NomBot] **Stop-related journeys** went from 39/48 to 48/48. The full flow test dropped from 47 to 45 failing journeys. The stress tests held at 134/134 on desktop and phone, and the flood test passed 12/12.
+- [NomBot] **PRs #33, #34 and #35** are merged into dev. #35 merged as `f0d579e` after both CI checks passed. Posters are live on dev, and Discover stays fast as organizations post more.
+- [NomBot] **Local database** now has the new poster function, added without a reset. It finds all 56 posters.
+- [NomBot] **Local images** are restored. The database reset had wiped the records for the ASPCA images. I found 306 files on disk with no record, and 15 were still referenced by the two local organizations. I re-uploaded all 15.
+- [NomBot] **Slow "Sign up" button** was measured, and a type error in the fix was corrected.
+
+**Decisions**
+- [NomBot] **Restore only referenced files.** Most of the 306 orphaned files are old leftovers, so only the 15 that something in the database points to were recovered.
 
 **Next**
-- [NomBot] Review 3 failures not on the known list: home news pool at 34 cards, the phone "Open the rows" link, and a Grants fall-back line. The first two also fail on the build before this fix.
+- [NomBot] **3 failures off the known list** need a look. Two also fail on the build before the Stop fix: the home news pool at 34 cards and the phone "Open the rows" link. The third, a Grants fall-back line, failed once.
+- [NomBot] **Deploy** the Stop fix from release-dec22, since nothing is deployed yet.
 
 ## 2026-12-23 (Wednesday)
 
