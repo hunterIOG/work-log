@@ -2,6 +2,23 @@
 
 Daily summary of NomBot, GrantRadar and imnet work, written each night from Claude Code chats and git commits.
 
+## 2026-12-24 (Thursday)
+
+*Active in Claude Code: ~0h 00m (estimate) · 0 commits · 4 messages*
+
+**Summary:** Fixed the NomBot Stop button so it restores the user's text and no longer duplicates turns, and the fix is merged into the release branch.
+
+**Done**
+- [NomBot] **Stop button** fixed and merged into release-dec22; Stop now returns the user's words to the input box and a turn no longer shows twice. Nothing is deployed yet.
+- [NomBot] **Late navigation** bug fixed: each send now gets a ticket, and Stop cancels every earlier ticket plus the routing check, so the page no longer moves after Stop.
+- [NomBot] **Stop vs Send** split into separate buttons in both the research chat and the home search box. They were one reused button, so the click that stopped also submitted the form and cleared the restored text.
+- [NomBot] **Stop on a follow-up (button)** went from 0/6 to 6/6 passing (3 runs × 2 widths), and the Esc version went from 3/6 to 6/6.
+- [NomBot] **Stop-related journeys** went from 39/48 to 48/48 passing. Failing journeys in the full flow test dropped from 47 to 45.
+- [NomBot] **Stress and flood tests** held steady: stress is 134/134 on desktop and phone, and the flood test passes 12/12.
+
+**Next**
+- [NomBot] Review 3 failures not on the known list: home news pool at 34 cards, the phone "Open the rows" link, and a Grants fall-back line. The first two also fail on the build before this fix.
+
 ## 2026-12-23 (Wednesday)
 
 *Active in Claude Code: ~6h 07m (estimate) · 0 commits · 50 messages*
