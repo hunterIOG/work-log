@@ -2,6 +2,35 @@
 
 Daily summary of NomBot, GrantRadar and imnet work, written each night from Claude Code chats and git commits.
 
+## 2026-12-23 (Wednesday)
+
+*Active in Claude Code: ~6h 07m (estimate) · 0 commits · 50 messages*
+
+**Summary:** Fixed the live-site hang with a one-line request-flood fix, and shipped mobile/desktop UI polish plus message-poster pins for Discover.
+
+**Done**
+- [imnet] Merged **PR #31** (mobile press feedback): every tappable control now dims when pressed on a phone.
+- [imnet] Merged **PR #32** (detail audit): corners off the size scale 45 → 0, low-contrast text 64 → 4, phone fields under 44 px 16 → 0, mixed-height button rows 4 → 0, text under 11 px 4 → 0, small phone touch targets 812 → 486.
+- [imnet] Fixed **icon centring** on the Share plane, Comment bubble, Moved hand and invite Share (1.8 px off → 0.2 px on the Share plane), with a regression test that fails on the old code.
+- [imnet] Fixed the **tab bar blur** (moved out of the header) and the action-bar icons sitting on two heights (9 px apart), each with a test.
+- [imnet] Ran an 8-principle Apple audit: the release scores 4/8 on desktop and phone against live's 2/8 on desktop and 3/8 on phone.
+- [imnet] Found the **request flood** cause: Next's `optimisticRouting` guessed the side-panel layout wrong and refetched about every 2 ms. Setting `optimisticRouting: false` cut requests from about 30,000 to 2–3 per question (12/12 and 13/13 local checks pass).
+- [imnet] Deployed the flood fix **live** as a hotfix on top of the live build (9e26ce8). Live answers again after about 45 minutes of downtime (about 15:10–15:57 PST).
+- [imnet] Used 8 subagents playing organisation comms teams to build **56 message posters**. All numbers were checked against each organisation's own data, and the posters carry the AI-assisted label. Merged as PR #33 (browser tests 142/142 then 147/147).
+- [imnet] Merged **PR #34**: Discover keeps reading posts until it finds the poster, and photo pins no longer miscount. This added test B-074 (149/149 browser, 221/221 unit).
+- [imnet] Opened **PR #35** with all CI checks passing: one indexed query finds every poster (was up to about 294 requests per page load), and nearby and help lookups start earlier.
+- [Admin] Logged **4.25 h** for Dec 22 and added the 12/22 row to the Project Planner time log.
+
+**Decisions**
+- [imnet] Chose **message pins** written by the organisation over AI-generated images, to keep to the no-fabrication and dignity rules.
+- [imnet] Fixed the flood at its **cause** (one config line) rather than adding rate limits or per-link patches.
+- [imnet] Skipped the Codex findings that are deliberate or demo data (Harbor Table "Sign up", landing copy, repeated demo notes).
+
+**Next**
+- [imnet] Merge PR #35, then ship **release-dec22** once the Stop-button and misspelled-donor fixes land.
+- [imnet] Watch the flaky **B-067** page-transition test (failed in 2 of 3 full runs).
+- [Admin] Replace the **AWS root** login with an IAM user and delete the root access key.
+
 ## 2026-12-21 (Monday)
 
 *Hours worked: 5.5h (10:00am–7:35pm, 244 min inactive removed) · 0 commits · 54 messages*
