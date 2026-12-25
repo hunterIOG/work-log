@@ -4,27 +4,30 @@ Daily summary of NomBot, GrantRadar and imnet work, written each night from Clau
 
 ## 2026-12-24 (Thursday)
 
-*Hours worked: 0.5h · 0 commits · 5 messages*
+*Hours worked: 0.5h · 0 commits · 48 messages*
 
-**Summary:** Fixed the NomBot Stop button, merged three poster PRs, and restored 15 local images lost in a database reset.
+**Summary:** Shipped imnet speed and usability fixes to dev, built NomBot's News tab, fixed its Stop button, and connected imnet to the GiveWiki API.
 
 **Done**
-- [NomBot] **Stop button** fixed and merged into release-dec22. Stop now returns your typed words to the box, and a turn no longer shows twice. Nothing is deployed yet.
-- [NomBot] **Late navigation bug** fixed. Each send gets a ticket, and Stop cancels every earlier ticket plus the routing check.
-- [NomBot] **Separate Stop and Send buttons** replace the single reused button, in both the research chat and the home search box. The old button sent the form on the same click that stopped it.
-- [NomBot] **Stop on a follow-up, via button,** went from 0/6 to 6/6. **Via Esc** it went from 3/6 to 6/6.
-- [NomBot] **Stop-related journeys** went from 39/48 to 48/48. The full flow test dropped from 47 to 45 failing journeys. The stress tests held at 134/134 on desktop and phone, and the flood test passed 12/12.
-- [NomBot] **PRs #33, #34 and #35** are merged into dev. #35 merged as `f0d579e` after both CI checks passed. Posters are live on dev, and Discover stays fast as organizations post more.
-- [NomBot] **Local database** now has the new poster function, added without a reset. It finds all 56 posters.
-- [NomBot] **Local images** are restored. The database reset had wiped the records for the ASPCA images. I found 306 files on disk with no record, and 15 were still referenced by the two local organizations. I re-uploaded all 15.
-- [NomBot] **Slow "Sign up" button** was measured, and a type error in the fix was corrected.
+- [NomBot] Fixed the **Stop button** so it restores your text without showing the turn twice; Stop-related journeys went from 39/48 to 48/48 passing, merged into release-dec22 (not deployed).
+- [NomBot] Built the **News tab** with 8 topic chips and our own topic photos, merged into release-dec22 (not deployed); its new test passes 411 checks and cards appear in 0.24–0.27 s.
+- [NomBot] Wrote a **news API hand-off note** covering endpoints, database fallback, data refresh and feed caveats.
+- [imnet] Merged **PRs #33–#35** into dev, putting posters live there and keeping Discover fast as organizations post more.
+- [imnet] Merged **PR #36**: the Sign up sheet opens at once, Home tabs show a loading skeleton, "Start a post" stays on Following and drafts survive filter changes.
+- [imnet] Merged **PR #37**, adding a giving-day crowdfunding meter and removing the landing page's reassurance strip.
+- [imnet] Connected to the **GiveWiki API** with a read-only key (news and match return 200) and moved IRS lookups to the new settings (PR #38, merged).
+- [imnet] Merged **PR #39**: faster Discover and Home, plus poster-credit, cause-menu and giving-day label fixes; 155/155 tests passed locally, and one flaky CI test passed on rerun.
+- [imnet] Restored **15 ASPCA images** whose local database records were lost in a reset.
+- [Admin] Fixed the missing **progress bar** for the CI watch and merge job by registering it in the Status panel.
 
 **Decisions**
-- [NomBot] **Restore only referenced files.** Most of the 306 orphaned files are old leftovers, so only the 15 that something in the database points to were recovered.
+- **News photos** come from our own library, matched by topic, because news rows have no images and publisher photos raise copyright and broken-link risks.
+- **GiveWiki base URL** for imnet is `https://givewiki.vercel.app`, because the `nombot.vercel.app` redirect drops the authorization header.
 
 **Next**
-- [NomBot] **3 failures off the known list** need a look. Two also fail on the build before the Stop fix: the home news pool at 34 cards and the phone "Open the rows" link. The third, a Grants fall-back line, failed once.
-- [NomBot] **Deploy** the Stop fix from release-dec22, since nothing is deployed yet.
+- **Warm landing redesign** for imnet (scene art drafted), followed by the AI giving partner split view.
+- **News tab deploy**, then confirm the live page shows current news and address the "Gets Candid" wrong organization match.
+- **Dependency triage** for imnet's 44 flagged vulnerabilities (2 critical, 12 high).
 
 ## 2026-12-23 (Wednesday)
 
