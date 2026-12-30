@@ -2,6 +2,22 @@
 
 Daily summary of NomBot, GrantRadar and imnet work, written each night from Claude Code chats and git commits.
 
+## 2026-12-28 (Monday)
+
+*Active in Claude Code: ~0h 01m (estimate) · 0 commits · 1 messages*
+
+**Summary:** Checked the fellowship hours log and found Dec 24 under-logged, with the correction proposed but not yet confirmed.
+
+**Done**
+- [Admin] Found **Dec 24** logged as 0.5 h, while transcripts suggest 3.5 h because News tab work ran later that day.
+- [Admin] Confirmed **Dec 23** is logged at 7.25 h, and found no activity for Dec 25–26, about 0.25 h for Dec 27 and 0.75 h for Dec 28 as of the check.
+- [Admin] Identified a limit in the **hours script**: it counts every Claude session, so its totals may include work from other projects.
+
+**Next**
+- Confirm the proposed **Dec 24 correction** to 3.5 h.
+- Log **Dec 28 hours** once the day's work ends; the recommendation was to skip Dec 27's one minute of activity.
+- Check what the second **"Log 2026-12-24" commit** (`8863a96`) changed.
+
 ## 2026-12-24 (Thursday)
 
 *Hours worked: 0.5h · 0 commits · 48 messages*
